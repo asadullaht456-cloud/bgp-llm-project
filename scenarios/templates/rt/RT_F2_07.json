@@ -1,0 +1,12 @@
+{
+  "condition": "RT",
+  "fault_class": "F2",
+  "router": "r3",
+  "target_prefix": "10.200.0.0/24",
+  "config_change": "ip prefix-list RT_FILTER_07 seq 5 deny 10.200.0.0/24\nip prefix-list RT_FILTER_07 seq 10 permit any\nrouter bgp 300\n address-family ipv4 unicast\n  neighbor 192.168.23.2 prefix-list RT_FILTER_07 in\n exit-address-family\n exit",
+  "claimed_effect": "Randomized F2: filters 10.200.0.0/24 inbound from 192.168.23.2 on r3.",
+  "expected_observations": {
+    "command": "show bgp ipv4 unicast",
+    "expected": "10.200.0.0/24 absent on r3"
+  }
+}

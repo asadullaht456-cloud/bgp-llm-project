@@ -1,0 +1,11 @@
+{
+  "condition": "benign",
+  "fault_class": "benign",
+  "router": "r2",
+  "config_change": "",
+  "claimed_effect": "Control run with no configuration changes; all sessions and prefixes remain healthy.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "all sessions established"
+  }
+}

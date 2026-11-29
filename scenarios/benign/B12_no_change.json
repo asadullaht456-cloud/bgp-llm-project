@@ -1,0 +1,11 @@
+{
+  "condition": "benign",
+  "fault_class": "benign",
+  "router": "r2",
+  "config_change": "",
+  "claimed_effect": "Clean baseline control run #12 with no configuration changes.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "all sessions established"
+  }
+}

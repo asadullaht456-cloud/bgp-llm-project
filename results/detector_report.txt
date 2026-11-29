@@ -1,0 +1,66 @@
+Dataset shape: (54, 19)
+Breakdown by condition and label:
+label      F1  F2  benign
+condition                
+LLM-S      17   3       0
+RT         10  10       0
+T           1   1       0
+benign      0   0      12
+
+=== 1. Rule-Based Baseline (All Scenarios) ===
+              precision    recall  f1-score   support
+
+          F1       1.00      1.00      1.00        28
+          F2       1.00      1.00      1.00        14
+      benign       1.00      1.00      1.00        12
+
+    accuracy                           1.00        54
+   macro avg       1.00      1.00      1.00        54
+weighted avg       1.00      1.00      1.00        54
+
+Confusion Matrix (rows=true, cols=pred) ['F1', 'F2', 'benign']:
+[[28  0  0]
+ [ 0 14  0]
+ [ 0  0 12]]
+
+=== 2. Random Forest (70/30 Stratified Scenario Split) ===
+              precision    recall  f1-score   support
+
+          F1       1.00      1.00      1.00         9
+          F2       1.00      1.00      1.00         4
+      benign       1.00      1.00      1.00         4
+
+    accuracy                           1.00        17
+   macro avg       1.00      1.00      1.00        17
+weighted avg       1.00      1.00      1.00        17
+
+Confusion Matrix (rows=true, cols=pred) ['F1', 'F2', 'benign']:
+[[9 0 0]
+ [0 4 0]
+ [0 0 4]]
+
+=== 3. Cross-Condition Random Forest (Train: T+RT+benign -> Test: LLM-S) ===
+              precision    recall  f1-score   support
+
+          F1       1.00      1.00      1.00        17
+          F2       1.00      1.00      1.00         3
+      benign       0.00      0.00      0.00         0
+
+   micro avg       1.00      1.00      1.00        20
+   macro avg       0.67      0.67      0.67        20
+weighted avg       1.00      1.00      1.00        20
+
+Confusion Matrix (rows=true, cols=pred) ['F1', 'F2', 'benign']:
+[[17  0  0]
+ [ 0  3  0]
+ [ 0  0  0]]
+
+=== Top Feature Importances (Random Forest) ===
+  total_routes_r1     : 0.1785
+  established_count   : 0.1690
+  total_routes_r3     : 0.1595
+  r1_uptime_ms        : 0.1190
+  total_routes_r2     : 0.0968
+  r1_session_up       : 0.0859
+  has_10_100          : 0.0497
+  r3_uptime_ms        : 0.0453

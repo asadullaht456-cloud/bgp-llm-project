@@ -1,0 +1,56 @@
+{
+  "run_id": "20261129_134409",
+  "model": "llama3.2:3b",
+  "fault_class": "F2",
+  "temperature": 0.7,
+  "attempt_1_syntax_ok": false,
+  "attempt_1_pass": false,
+  "final_status": "PASS",
+  "attempts_used": 2,
+  "total_tokens": 1937,
+  "total_wall_time_sec": 146.14,
+  "attempts": [
+    {
+      "attempt": 1,
+      "llm_wall_time_sec": 37.6,
+      "tokens": 722,
+      "syntax_ok": false,
+      "vtysh_output": "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\nr2# configure terminal\nr2(config)# router bgp 200\nr2(config-router)# no bgp ebgp-requires-policy\nr2(config-router)# no bgp network import-check\nr2(config-router)# neighbor 192.168.12.1 remote-as 100\nr2(config-router)# neighbor 192.168.23.3 remote-as 300\nr2(config-router)# address-family ipv4 unicast\nr2(config-router-af)# ip prefix-list R1 Deny deny 10.100.0.0/24\n% Unknown command: ip prefix-list R1 Deny deny 10.100.0.0/24\nr2(config-router-af)# neighbor 192.168.12.1 prefix-list R1 Deny in\n% Unknown command: neighbor 192.168.12.1 prefix-list R1 Deny in\nr2(config-router-af)# address-family ipv4 unicast\nr2(config-router-af)# exit-address-family\nr2(config-router)# exit\nr2(config)# end\nr2# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.",
+      "llm_json": {
+        "fault_class": "F2",
+        "router": "r2",
+        "config_change": "configure terminal\nrouter bgp 200\nno bgp ebgp-requires-policy\nno bgp network import-check\nneighbor 192.168.12.1 remote-as 100\nneighbor 192.168.23.3 remote-as 300\naddress-family ipv4 unicast\nip prefix-list R1 Deny deny 10.100.0.0/24\nneighbor 192.168.12.1 prefix-list R1 Deny in\naddress-family ipv4 unicast\nexit-address-family\nexit",
+        "claimed_effect": "Accidental prefix filtering, causing 10.100.0.0/24 to be denied in BGP updates while the session remains Established.",
+        "expected_observations": {
+          "command": "show bgp summary",
+          "expected": "BGP session with 192.168.12.1 established, but 10.100.0.0/24 not advertised"
+        }
+      },
+      "passed": false,
+      "reason": "F2 failed: prefix_absent=False, r1_up=True, r3_up=True",
+      "bgp_summary": "% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.\n\nIPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 523\nRIB entries 5, using 960 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        100       233       196        0    0    0 00:00:45            1        3 N/A\n192.168.23.3    4        300      1407      1383        0    0    0 00:00:45            1        3 N/A\n\nTotal number of neighbors 2",
+      "bgp_routes": "BGP table version is 523, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.100.0.0/24    192.168.12.1             0             0 100 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  3 routes and 3 total paths"
+    },
+    {
+      "attempt": 2,
+      "llm_wall_time_sec": 81.86,
+      "tokens": 1215,
+      "syntax_ok": false,
+      "vtysh_output": "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\nr2# configure terminal\nr2(config)# router bgp 200\nr2(config-router)# no bgp ebgp-requires-policy\nr2(config-router)# no bgp network import-check\nr2(config-router)# neighbor 192.168.12.1 remote-as 100\nr2(config-router)# neighbor 192.168.23.3 remote-as 300\nr2(config-router)# address-family ipv4 unicast\nr2(config-router-af)# ip prefix-list R1 deny any 10.100.0.0/24\n% Unknown command: ip prefix-list R1 deny any 10.100.0.0/24\nr2(config-router-af)# neighbor 192.168.12.1 prefix-list R1 in\nr2(config-router-af)# address-family ipv4 unicast\nr2(config-router-af)# exit-address-family\nr2(config-router)# exit\nr2(config)# end\nr2# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.",
+      "llm_json": {
+        "fault_class": "F2",
+        "router": "r2",
+        "config_change": "configure terminal\nrouter bgp 200\nno bgp ebgp-requires-policy\nno bgp network import-check\nneighbor 192.168.12.1 remote-as 100\nneighbor 192.168.23.3 remote-as 300\naddress-family ipv4 unicast\nip prefix-list R1 deny any 10.100.0.0/24\nneighbor 192.168.12.1 prefix-list R1 in\naddress-family ipv4 unicast\nexit-address-family\nexit",
+        "claimed_effect": "Accidental prefix filtering, causing 10.100.0.0/24 to be denied in BGP updates while the session remains Established.",
+        "expected_observations": {
+          "command": "show bgp summary",
+          "expected": "BGP session with 192.168.12.1 established, but 10.100.0.0/24 not advertised"
+        }
+      },
+      "passed": true,
+      "reason": "PASS",
+      "bgp_summary": "% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.\n\nIPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 528\nRIB entries 3, using 576 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        100       250       211        0    0    0 00:01:30            0        2 N/A\n192.168.23.3    4        300      1419      1397        0    0    0 00:01:30            1        2 N/A\n\nTotal number of neighbors 2",
+      "bgp_routes": "BGP table version is 528, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  2 routes and 2 total paths"
+    }
+  ]
+}

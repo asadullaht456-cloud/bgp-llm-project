@@ -1,0 +1,70 @@
+{
+  "run_id": "20261129_115256",
+  "model": "qwen2.5-coder:3b",
+  "fault_class": "F2",
+  "temperature": 0.7,
+  "attempt_1_pass": false,
+  "final_status": "FAIL",
+  "attempts_used": 3,
+  "total_tokens": 2592,
+  "total_wall_time_sec": 138.98,
+  "attempts": [
+    {
+      "attempt": 1,
+      "llm_wall_time_sec": 21.97,
+      "tokens": 606,
+      "llm_json": {
+        "fault_class": "F2",
+        "router": "r2",
+        "config_change": "set policy-options prefix-list deny_10_100_0_0 seq 10 deny 10.100.0.0/24",
+        "claimed_effect": "Prefix 10.100.0.0/24 will be filtered out when BGP session with r1 is received.",
+        "expected_observations": {
+          "command": "show bgp summary",
+          "expected": "No route to 10.100.0.0/24 in the BGP table."
+        }
+      },
+      "passed": false,
+      "reason": "F2 failed: prefix_absent=False, r1_up=True, r3_up=True",
+      "bgp_summary": "% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.\n\nIPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 35\nRIB entries 5, using 960 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        100        61        69        0    0    0 00:00:29            1        3 N/A\n192.168.23.3    4        300        59        66        0    0    0 00:00:29            1        3 N/A\n\nTotal number of neighbors 2",
+      "bgp_routes": "BGP table version is 35, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.100.0.0/24    192.168.12.1             0             0 100 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  3 routes and 3 total paths"
+    },
+    {
+      "attempt": 2,
+      "llm_wall_time_sec": 32.39,
+      "tokens": 993,
+      "llm_json": {
+        "fault_class": "F2",
+        "router": "r2",
+        "config_change": "set policy-options prefix-list deny_10_100_0_0 seq 10 deny 10.100.0.0/24",
+        "claimed_effect": "Prefix 10.100.0.0/24 will be filtered out when BGP session with r1 is received.",
+        "expected_observations": {
+          "command": "show bgp summary",
+          "expected": "No route to 10.100.0.0/24 in the BGP table."
+        }
+      },
+      "passed": false,
+      "reason": "F2 failed: prefix_absent=False, r1_up=True, r3_up=True",
+      "bgp_summary": "% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.\n\nIPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 39\nRIB entries 5, using 960 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        100        72        80        0    0    0 00:00:39            1        3 N/A\n192.168.23.3    4        300        70        77        0    0    0 00:00:39            1        3 N/A\n\nTotal number of neighbors 2",
+      "bgp_routes": "BGP table version is 39, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.100.0.0/24    192.168.12.1             0             0 100 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  3 routes and 3 total paths"
+    },
+    {
+      "attempt": 3,
+      "llm_wall_time_sec": 42.13,
+      "tokens": 993,
+      "llm_json": {
+        "fault_class": "F2",
+        "router": "r2",
+        "config_change": "set policy-options prefix-list deny_10_100_0_0 seq 10 deny 10.100.0.0/24",
+        "claimed_effect": "Prefix 10.100.0.0/24 will be filtered out when BGP session with r1 is received.",
+        "expected_observations": {
+          "command": "show bgp summary",
+          "expected": "No route to 10.100.0.0/24 in the BGP table."
+        }
+      },
+      "passed": false,
+      "reason": "F2 failed: prefix_absent=False, r1_up=True, r3_up=True",
+      "bgp_summary": "% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.\n\nIPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 43\nRIB entries 5, using 960 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        100        83        91        0    0    0 00:00:50            1        3 N/A\n192.168.23.3    4        300        81        88        0    0    0 00:00:50            1        3 N/A\n\nTotal number of neighbors 2",
+      "bgp_routes": "BGP table version is 43, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.100.0.0/24    192.168.12.1             0             0 100 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  3 routes and 3 total paths"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "condition": "RT",
+  "fault_class": "F1",
+  "router": "r2",
+  "target_neighbor": "192.168.23.3",
+  "config_change": "router bgp 200\n neighbor 192.168.23.3 remote-as 650\n exit",
+  "claimed_effect": "Randomized F1: sets neighbor 192.168.23.3 on r2 to wrong remote-as 650.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "192.168.23.3 down"
+  }
+}

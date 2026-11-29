@@ -1,0 +1,12 @@
+{
+  "condition": "benign",
+  "fault_class": "benign",
+  "router": "r2",
+  "target_prefix": "10.201.2.0/24",
+  "config_change": "router bgp 200\n address-family ipv4 unicast\n  network 10.201.2.0/24\n exit-address-family\n exit",
+  "claimed_effect": "Approved benign announcement of 10.201.2.0/24 on r2.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "all sessions established"
+  }
+}

@@ -20,12 +20,16 @@ def generate_scenario(model="qwen2.5-coder:3b"):
       }
     }"""
 
-    user_prompt = """Topology: 3-router chain (r1-r2-r3).
-    r1 AS: 100 (Neighbor to r2: 192.168.12.2)
-    r2 AS: 200 (Neighbor to r1: 192.168.12.1, Neighbor to r3: 192.168.23.3)
-    r3 AS: 300 (Neighbor to r2: 192.168.23.2)
-
-    Task: Generate an F1 (Neighbor ASN mismatch) fault on r2 affecting its session with r1."""
+    user_prompt = """{
+  "fault_class": "F1",
+  "router": "r2",
+  "config_change": "router bgp 200\n no neighbor 192.168.1.1 remote-as 100\n neighbor 192.168.1.1 remote-as 999\nexit",
+  "claimed_effect": "Neighbor ASN mismatch causing the BGP session to fail establishment.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "session r1 down"
+  }
+}"""
 
     payload = {
         "model": model,

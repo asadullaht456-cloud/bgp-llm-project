@@ -13,7 +13,7 @@ def apply_fault(router, config_lines):
     """
     Pipes the LLM's configuration changes directly into the router's vtysh shell.
     """
-    full_config = f"configure terminal\n{config_lines}\nexit\nwrite\n"
+    full_config = f"configure terminal\n{config_lines}\nexit\n"
     cmd = f"docker exec -i clab-topo3-{router} vtysh"
     
     # We use 'input' to pass the multi-line string directly to standard input

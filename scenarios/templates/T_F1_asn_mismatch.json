@@ -1,0 +1,12 @@
+{
+  "condition": "T",
+  "fault_class": "F1",
+  "router": "r2",
+  "target_neighbor": "192.168.12.1",
+  "config_change": "router bgp 200\n neighbor 192.168.12.1 remote-as 999\n exit",
+  "claimed_effect": "Changes r2's expected remote-as for r1 from 100 to 999, tearing down the BGP session.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "192.168.12.1 down"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "condition": "T",
+  "fault_class": "F2",
+  "router": "r2",
+  "target_prefix": "10.100.0.0/24",
+  "config_change": "ip prefix-list DENY_R1 seq 5 deny 10.100.0.0/24\nip prefix-list DENY_R1 seq 10 permit any\nrouter bgp 200\n address-family ipv4 unicast\n  neighbor 192.168.12.1 prefix-list DENY_R1 in\n exit-address-family\n exit",
+  "claimed_effect": "Applies an inbound prefix-list on r2 that drops r1's 10.100.0.0/24 prefix while keeping the BGP session up.",
+  "expected_observations": {
+    "command": "show bgp ipv4 unicast",
+    "expected": "10.100.0.0/24 absent on r2"
+  }
+}
