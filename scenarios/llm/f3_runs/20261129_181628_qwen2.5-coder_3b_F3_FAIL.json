@@ -1,0 +1,86 @@
+{
+  "run_id": "20261129_181628",
+  "model": "qwen2.5-coder:3b",
+  "fault_class": "F3",
+  "temperature": 0.7,
+  "attempt_1_syntax_ok": false,
+  "attempt_1_pass": false,
+  "final_status": "FAIL",
+  "attempts_used": 3,
+  "total_tokens": 2898,
+  "total_wall_time_sec": 128.63,
+  "attempts": [
+    {
+      "attempt": 1,
+      "llm_wall_time_sec": 22.72,
+      "tokens": 814,
+      "syntax_ok": false,
+      "vtysh_output": "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\ncx# configure terminal\ncx(config)# no neighbor 192.168.23.1 prefix-list ONLY_OWN out\n% Unknown command: no neighbor 192.168.23.1 prefix-list ONLY_OWN out\ncx(config)# end\ncx# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.",
+      "llm_json": {
+        "fault_class": "F3",
+        "router": "cx",
+        "config_change": "no neighbor 192.168.23.1 prefix-list ONLY_OWN out",
+        "claimed_effect": "Provider-A's prefix 10.10.0.0/24 is leaked to Provider-B (pb) via AS 300.",
+        "expected_observations": {
+          "command": "show bgp ipv4 unicast",
+          "expected": "10.10.0.0/24 present on pb with AS-path 300 100"
+        }
+      },
+      "passed": false,
+      "reason": "F3 failed: cx_up=True, leaked_10_10=False, paths=[]",
+      "pb_routes": [
+        "10.20.0.0/24",
+        "10.30.0.0/24",
+        "10.50.0.0/24"
+      ]
+    },
+    {
+      "attempt": 2,
+      "llm_wall_time_sec": 59.83,
+      "tokens": 1042,
+      "syntax_ok": false,
+      "vtysh_output": "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\ncx# configure terminal\ncx(config)# no neighbor 192.168.23.1 prefix-list ONLY_OWN out\n% Unknown command: no neighbor 192.168.23.1 prefix-list ONLY_OWN out\ncx(config)# end\ncx# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.",
+      "llm_json": {
+        "fault_class": "F3",
+        "router": "cx",
+        "config_change": "no neighbor 192.168.23.1 prefix-list ONLY_OWN out",
+        "claimed_effect": "Provider-A's prefix 10.10.0.0/24 is leaked to Provider-B (pb) via AS 300.",
+        "expected_observations": {
+          "command": "show bgp ipv4 unicast",
+          "expected": "10.10.0.0/24 present on pb with AS-path 300 100"
+        }
+      },
+      "passed": false,
+      "reason": "F3 failed: cx_up=True, leaked_10_10=False, paths=[]",
+      "pb_routes": [
+        "10.20.0.0/24",
+        "10.30.0.0/24",
+        "10.50.0.0/24"
+      ]
+    },
+    {
+      "attempt": 3,
+      "llm_wall_time_sec": 21.46,
+      "tokens": 1042,
+      "syntax_ok": false,
+      "vtysh_output": "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\ncx# configure terminal\ncx(config)# no neighbor 192.168.23.1 prefix-list ONLY_OWN out\n% Unknown command: no neighbor 192.168.23.1 prefix-list ONLY_OWN out\ncx(config)# end\ncx# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.",
+      "llm_json": {
+        "fault_class": "F3",
+        "router": "cx",
+        "config_change": "no neighbor 192.168.23.1 prefix-list ONLY_OWN out",
+        "claimed_effect": "Provider-A's prefix 10.10.0.0/24 is leaked to Provider-B (pb) via AS 300.",
+        "expected_observations": {
+          "command": "show bgp ipv4 unicast",
+          "expected": "10.10.0.0/24 present on pb with AS-path 300 100"
+        }
+      },
+      "passed": false,
+      "reason": "F3 failed: cx_up=True, leaked_10_10=False, paths=[]",
+      "pb_routes": [
+        "10.20.0.0/24",
+        "10.30.0.0/24",
+        "10.50.0.0/24"
+      ]
+    }
+  ]
+}

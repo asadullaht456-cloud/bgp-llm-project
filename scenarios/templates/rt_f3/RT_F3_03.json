@@ -1,0 +1,11 @@
+{
+  "condition": "RT",
+  "fault_class": "F3",
+  "router": "cx",
+  "config_change": "ip prefix-list ONLY_OWN seq 2 permit 10.10.0.0/24",
+  "claimed_effect": "Randomized F3 export-policy leak (RT_F3_03) causing cx to leak 10.10.0.0/24 to pb.",
+  "expected_observations": {
+    "command": "show bgp ipv4 unicast on pb",
+    "expected": "10.10.0.0/24 present with AS-path 300 100"
+  }
+}

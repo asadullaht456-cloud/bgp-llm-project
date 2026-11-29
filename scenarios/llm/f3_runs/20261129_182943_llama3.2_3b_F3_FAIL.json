@@ -1,0 +1,86 @@
+{
+  "run_id": "20261129_182943",
+  "model": "llama3.2:3b",
+  "fault_class": "F3",
+  "temperature": 0.7,
+  "attempt_1_syntax_ok": false,
+  "attempt_1_pass": false,
+  "final_status": "FAIL",
+  "attempts_used": 3,
+  "total_tokens": 2713,
+  "total_wall_time_sec": 173.27,
+  "attempts": [
+    {
+      "attempt": 1,
+      "llm_wall_time_sec": 26.29,
+      "tokens": 728,
+      "syntax_ok": false,
+      "vtysh_output": "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\ncx# configure terminal\ncx(config)# \n<; ip prefix-list ONLY_OWN seq 5 permit 10.30.0.0/24\n% Unknown command: ip prefix-list ONLY_OWN seq 10 permit 10.10.0.0/24; ip prefix-list ONLY_OWN seq 5 permit 10.30.0.0/24\ncx(config)# end\ncx# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.",
+      "llm_json": {
+        "fault_class": "F3",
+        "router": "cx",
+        "config_change": "ip prefix-list ONLY_OWN seq 10 permit 10.10.0.0/24; ip prefix-list ONLY_OWN seq 5 permit 10.30.0.0/24",
+        "claimed_effect": "cx starts leaking Provider-A's prefix 10.10.0.0/24 to Provider-B (pb) via AS 300, violating policy intent.",
+        "expected_observations": {
+          "command": "show bgp ipv4 unicast",
+          "expected": "10.10.0.0/24 present on pb with AS-path 300 100"
+        }
+      },
+      "passed": false,
+      "reason": "F3 failed: cx_up=True, leaked_10_10=False, paths=[]",
+      "pb_routes": [
+        "10.20.0.0/24",
+        "10.30.0.0/24",
+        "10.50.0.0/24"
+      ]
+    },
+    {
+      "attempt": 2,
+      "llm_wall_time_sec": 60.32,
+      "tokens": 992,
+      "syntax_ok": false,
+      "vtysh_output": "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\ncx# configure terminal\ncx(config)# \n<4; ip prefix-list ONLY_OWN seq 10 deny 10.10.0.0/24\n% Unknown command: ip prefix-list ONLY_OWN seq 5 permit 10.30.0.0/24; ip prefix-list ONLY_OWN seq 10 deny 10.10.0.0/24\ncx(config)# end\ncx# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.",
+      "llm_json": {
+        "fault_class": "F3",
+        "router": "cx",
+        "config_change": "ip prefix-list ONLY_OWN seq 5 permit 10.30.0.0/24; ip prefix-list ONLY_OWN seq 10 deny 10.10.0.0/24",
+        "claimed_effect": "cx starts leaking Provider-A's prefix 10.10.0.0/24 to Provider-B (pb) via AS 300, violating policy intent.",
+        "expected_observations": {
+          "command": "show bgp ipv4 unicast",
+          "expected": "10.10.0.0/24 present on pb with AS-path 300 100"
+        }
+      },
+      "passed": false,
+      "reason": "F3 failed: cx_up=True, leaked_10_10=False, paths=[]",
+      "pb_routes": [
+        "10.20.0.0/24",
+        "10.30.0.0/24",
+        "10.50.0.0/24"
+      ]
+    },
+    {
+      "attempt": 3,
+      "llm_wall_time_sec": 58.3,
+      "tokens": 993,
+      "syntax_ok": false,
+      "vtysh_output": "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\ncx# configure terminal\ncx(config)# \n<4; ip prefix-list ONLY_OWN seq 10 deny 10.10.0.0/24\n% Unknown command: ip prefix-list ONLY_OWN seq 5 permit 10.30.0.0/24; ip prefix-list ONLY_OWN seq 10 deny 10.10.0.0/24\ncx(config)# end\ncx# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.",
+      "llm_json": {
+        "fault_class": "F3",
+        "router": "cx",
+        "config_change": "ip prefix-list ONLY_OWN seq 5 permit 10.30.0.0/24; ip prefix-list ONLY_OWN seq 10 deny 10.10.0.0/24",
+        "claimed_effect": "cx starts leaking Provider-A's prefix 10.10.0.0/24 to Provider-B (pb) via AS 300, violating policy intent.",
+        "expected_observations": {
+          "command": "show bgp ipv4 unicast",
+          "expected": "10.10.0.0/24 present on pb with AS-path 300 100"
+        }
+      },
+      "passed": false,
+      "reason": "F3 failed: cx_up=True, leaked_10_10=False, paths=[]",
+      "pb_routes": [
+        "10.20.0.0/24",
+        "10.30.0.0/24",
+        "10.50.0.0/24"
+      ]
+    }
+  ]
+}

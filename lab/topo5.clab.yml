@@ -1,0 +1,40 @@
+name: topo5
+
+topology:
+  nodes:
+    pa:
+      kind: linux
+      image: frrouting/frr:latest
+      binds:
+        - configs_topo5/daemons:/etc/frr/daemons
+        - configs_topo5/pa.conf:/etc/frr/frr.conf
+    pb:
+      kind: linux
+      image: frrouting/frr:latest
+      binds:
+        - configs_topo5/daemons:/etc/frr/daemons
+        - configs_topo5/pb.conf:/etc/frr/frr.conf
+    cx:
+      kind: linux
+      image: frrouting/frr:latest
+      binds:
+        - configs_topo5/daemons:/etc/frr/daemons
+        - configs_topo5/cx.conf:/etc/frr/frr.conf
+    cy:
+      kind: linux
+      image: frrouting/frr:latest
+      binds:
+        - configs_topo5/daemons:/etc/frr/daemons
+        - configs_topo5/cy.conf:/etc/frr/frr.conf
+    cz:
+      kind: linux
+      image: frrouting/frr:latest
+      binds:
+        - configs_topo5/daemons:/etc/frr/daemons
+        - configs_topo5/cz.conf:/etc/frr/frr.conf
+
+  links:
+    - endpoints: ["pa:eth1", "cx:eth1"]
+    - endpoints: ["cx:eth2", "pb:eth1"]
+    - endpoints: ["pa:eth2", "cy:eth1"]
+    - endpoints: ["pb:eth2", "cz:eth1"]

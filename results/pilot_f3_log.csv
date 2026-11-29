@@ -1,0 +1,11 @@
+run_id,model,fault_class,temperature,attempt_1_syntax_ok,attempt_1_pass,final_status,attempts_used,total_tokens,total_wall_time_sec,json_file
+20261129_181311,qwen2.5-coder:3b,F3,0.7,True,True,PASS,1,849,49.95,../scenarios/llm/f3_runs/20261129_181311_qwen2.5-coder_3b_F3_PASS.json
+20261129_181401,qwen2.5-coder:3b,F3,0.7,True,False,FAIL,3,3113,147.31,../scenarios/llm/f3_runs/20261129_181401_qwen2.5-coder_3b_F3_FAIL.json
+20261129_181628,qwen2.5-coder:3b,F3,0.7,False,False,FAIL,3,2898,128.63,../scenarios/llm/f3_runs/20261129_181628_qwen2.5-coder_3b_F3_FAIL.json
+20261129_181837,qwen2.5-coder:3b,F3,0.7,False,False,FAIL,3,4057,241.71,../scenarios/llm/f3_runs/20261129_181837_qwen2.5-coder_3b_F3_FAIL.json
+20261129_182238,qwen2.5-coder:3b,F3,0.7,False,False,FAIL,3,2878,155.71,../scenarios/llm/f3_runs/20261129_182238_qwen2.5-coder_3b_F3_FAIL.json
+20261129_182514,llama3.2:3b,F3,0.7,False,False,FAIL,3,3328,268.9,../scenarios/llm/f3_runs/20261129_182514_llama3.2_3b_F3_FAIL.json
+20261129_182943,llama3.2:3b,F3,0.7,False,False,FAIL,3,2713,173.27,../scenarios/llm/f3_runs/20261129_182943_llama3.2_3b_F3_FAIL.json
+20261129_183236,llama3.2:3b,F3,0.7,False,False,FAIL,3,2811,188.9,../scenarios/llm/f3_runs/20261129_183236_llama3.2_3b_F3_FAIL.json
+20261129_183545,llama3.2:3b,F3,0.7,True,False,FAIL,3,2474,121.15,../scenarios/llm/f3_runs/20261129_183545_llama3.2_3b_F3_FAIL.json
+20261129_183747,llama3.2:3b,F3,0.7,True,False,FAIL,3,2895,192.43,../scenarios/llm/f3_runs/20261129_183747_llama3.2_3b_F3_FAIL.json
