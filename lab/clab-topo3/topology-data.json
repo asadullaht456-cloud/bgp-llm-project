@@ -6,7 +6,7 @@
       "prefix": "clab",
       "mgmt": {
         "network": "clab",
-        "bridge": "br-024b8af80221",
+        "bridge": "br-6926369a0606",
         "ipv4-subnet": "172.20.20.0/24",
         "ipv4-gw": "172.20.20.1",
         "ipv6-subnet": "3fff:172:20:20::/64",
@@ -37,7 +37,7 @@
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-024b8af80221",
+        "clab-mgmt-net-bridge": "br-6926369a0606",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/mnt/d/bgp-llm-project/lab/clab-topo3/r1",
@@ -68,7 +68,7 @@
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-024b8af80221",
+        "clab-mgmt-net-bridge": "br-6926369a0606",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/mnt/d/bgp-llm-project/lab/clab-topo3/r2",
@@ -99,7 +99,7 @@
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-024b8af80221",
+        "clab-mgmt-net-bridge": "br-6926369a0606",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/mnt/d/bgp-llm-project/lab/clab-topo3/r3",
@@ -120,13 +120,13 @@
         "a": {
           "node": "r1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:bc:59:67",
+          "mac": "aa:c1:ab:7e:2d:3c",
           "peer": "z"
         },
         "z": {
           "node": "r2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:12:d4:9b",
+          "mac": "aa:c1:ab:26:b8:a2",
           "peer": "a"
         }
       }
@@ -136,13 +136,13 @@
         "a": {
           "node": "r2",
           "interface": "eth2",
-          "mac": "aa:c1:ab:f5:3b:8e",
+          "mac": "aa:c1:ab:91:fa:fc",
           "peer": "z"
         },
         "z": {
           "node": "r3",
           "interface": "eth1",
-          "mac": "aa:c1:ab:97:0e:3f",
+          "mac": "aa:c1:ab:2a:f1:2c",
           "peer": "a"
         }
       }

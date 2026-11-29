@@ -1,0 +1,2 @@
+run_id,model,fault_class,target_neighbor_ip,attempt_1_pass,final_status,attempts_used,total_wall_time_sec,json_file
+20261128_213803,qwen2.5-coder:3b,F1,192.168.12.1,False,PASS,2,63.04,../scenarios/llm/runs/20261128_213803_F1_qwen2.5-coder_3b_PASS.json
