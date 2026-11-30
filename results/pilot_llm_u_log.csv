@@ -1,0 +1,7 @@
+run_id,model,condition,schema_compliant,syntax_ok,semantic_pass,tokens,wall_time_sec,json_file
+20261129_220059,llama3.2:3b,LLM-U,False,False,False,574,76.97,../scenarios/llm/llm_u_runs/20261129_220059_llama3.2_3b_LLMU.json
+20261129_220233,llama3.2:3b,LLM-U,False,False,False,626,77.66,../scenarios/llm/llm_u_runs/20261129_220233_llama3.2_3b_LLMU.json
+20261129_220408,llama3.2:3b,LLM-U,False,False,False,588,92.25,../scenarios/llm/llm_u_runs/20261129_220408_llama3.2_3b_LLMU.json
+20261129_220557,qwen2.5-coder:3b,LLM-U,False,True,False,814,154.19,../scenarios/llm/llm_u_runs/20261129_220557_qwen2.5-coder_3b_LLMU.json
+20261129_220855,qwen2.5-coder:3b,LLM-U,False,True,False,730,128.64,../scenarios/llm/llm_u_runs/20261129_220855_qwen2.5-coder_3b_LLMU.json
+20261129_221125,qwen2.5-coder:3b,LLM-U,False,True,False,938,156.08,../scenarios/llm/llm_u_runs/20261129_221125_qwen2.5-coder_3b_LLMU.json
