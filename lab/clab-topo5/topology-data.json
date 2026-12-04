@@ -6,7 +6,7 @@
       "prefix": "clab",
       "mgmt": {
         "network": "clab",
-        "bridge": "br-b309a234f38b",
+        "bridge": "br-331fdf18ba9e",
         "ipv4-subnet": "172.20.20.0/24",
         "ipv4-gw": "172.20.20.1",
         "ipv6-subnet": "3fff:172:20:20::/64",
@@ -37,7 +37,7 @@
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-b309a234f38b",
+        "clab-mgmt-net-bridge": "br-331fdf18ba9e",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/mnt/d/bgp-llm-project/lab/clab-topo5/cx",
@@ -68,7 +68,7 @@
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-b309a234f38b",
+        "clab-mgmt-net-bridge": "br-331fdf18ba9e",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/mnt/d/bgp-llm-project/lab/clab-topo5/cy",
@@ -99,7 +99,7 @@
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-b309a234f38b",
+        "clab-mgmt-net-bridge": "br-331fdf18ba9e",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/mnt/d/bgp-llm-project/lab/clab-topo5/cz",
@@ -130,7 +130,7 @@
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-b309a234f38b",
+        "clab-mgmt-net-bridge": "br-331fdf18ba9e",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/mnt/d/bgp-llm-project/lab/clab-topo5/pa",
@@ -161,7 +161,7 @@
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-b309a234f38b",
+        "clab-mgmt-net-bridge": "br-331fdf18ba9e",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/mnt/d/bgp-llm-project/lab/clab-topo5/pb",
@@ -182,13 +182,13 @@
         "a": {
           "node": "pa",
           "interface": "eth1",
-          "mac": "aa:c1:ab:bd:60:30",
+          "mac": "aa:c1:ab:48:6b:82",
           "peer": "z"
         },
         "z": {
           "node": "cx",
           "interface": "eth1",
-          "mac": "aa:c1:ab:c1:99:94",
+          "mac": "aa:c1:ab:cf:5a:af",
           "peer": "a"
         }
       }
@@ -198,13 +198,13 @@
         "a": {
           "node": "cx",
           "interface": "eth2",
-          "mac": "aa:c1:ab:b5:6f:16",
+          "mac": "aa:c1:ab:b5:a1:2f",
           "peer": "z"
         },
         "z": {
           "node": "pb",
           "interface": "eth1",
-          "mac": "aa:c1:ab:5d:47:60",
+          "mac": "aa:c1:ab:dc:4e:02",
           "peer": "a"
         }
       }
@@ -214,13 +214,13 @@
         "a": {
           "node": "pa",
           "interface": "eth2",
-          "mac": "aa:c1:ab:d6:d0:c2",
+          "mac": "aa:c1:ab:9a:17:b0",
           "peer": "z"
         },
         "z": {
           "node": "cy",
           "interface": "eth1",
-          "mac": "aa:c1:ab:e4:ac:e5",
+          "mac": "aa:c1:ab:7d:cc:e5",
           "peer": "a"
         }
       }
@@ -230,13 +230,13 @@
         "a": {
           "node": "pb",
           "interface": "eth2",
-          "mac": "aa:c1:ab:d1:2c:47",
+          "mac": "aa:c1:ab:62:0c:37",
           "peer": "z"
         },
         "z": {
           "node": "cz",
           "interface": "eth1",
-          "mac": "aa:c1:ab:e7:df:b0",
+          "mac": "aa:c1:ab:c8:83:74",
           "peer": "a"
         }
       }
