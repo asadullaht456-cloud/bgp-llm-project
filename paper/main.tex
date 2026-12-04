@@ -2,6 +2,8 @@
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \usepackage{booktabs}
 \usepackage{url}
 \usepackage{xcolor}
@@ -39,7 +41,11 @@ Recent work explores using Large Language Models (LLMs) to synthesize network co
 \end{itemize}
 
 \section{Related Work}
-Automated BGP fault and configuration testing has historically relied on static verification and grammar-based fuzzing. Most closely related to our work is \textbf{BGPFuzz}~\cite{bgpfuzz}, which introduces grammar-aware, stateful configuration fuzzing for BGP in GNS3 on Cisco IOS to uncover protocol and implementation bugs. While BGPFuzz mutates configurations via formal grammar rules, our study conducts a controlled empirical comparison of \emph{locally hosted 3B LLMs} (\texttt{LLM-S}, \texttt{LLM-U}) against static (\texttt{T}) and randomized (\texttt{RT}) templates on containerized FRRouting~\cite{frr,clab}, pairing generation with a closed-loop CLI repair oracle and downstream ML anomaly-detector evaluation.
+\textbf{BGP Anomaly Detection and Control-Plane Verification.} Machine-learning and statistical techniques for detecting BGP hijacks, route leaks, and misconfigurations rely heavily on labeled routing updates and RIB snapshots~\cite{almusawi2017bgp}. Because real-world incidents lack complete ground-truth root causes, researchers rely on static configuration analysis and formal verification frameworks such as Batfish~\cite{fogel2015batfish} and Minesweeper~\cite{beckett2017minesweeper}, which model control-plane semantics to detect policy violations prior to deployment. While these tools excel at verifying correctness, they do not directly synthesize diverse, labeled fault datasets on live router daemons.
+
+\textbf{Automated BGP Fuzzing and LLM-Assisted Configuration.} Most closely related to our work on automated fault generation is \textbf{BGPFuzz}~\cite{bgpfuzz}, which introduces grammar-aware, stateful configuration fuzzing for BGP in GNS3 on Cisco IOS to uncover protocol and implementation bugs. Separately, Mondal et al.~\cite{mondal2023llms} demonstrated that frontier cloud LLMs (such as GPT-4) require automated verifier feedback loops to synthesize correct router configurations without syntax or policy errors.
+
+Our study bridges these threads with a controlled empirical evaluation of \emph{locally hosted 3B-parameter LLMs} (\texttt{LLM-S}, \texttt{LLM-U}) against static (\texttt{T}) and randomized (\texttt{RT}) templates on containerized FRRouting~\cite{frr,clab}. Unlike static-only verification or cloud-LLM synthesis, we quantify the exact syntax-to-semantics validity gap on CPU-only local models, measure closed-loop CLI repair gains, and evaluate downstream ML anomaly-detector transfer.
 
 \section{Problem Formulation}
 We formalize a BGP fault scenario as a 6-tuple $S = (T, C_0, I, \Delta C, O, R)$, where $T$ is the emulated network topology, $C_0$ is the converged baseline router configuration, $I$ is the intended routing policy, $\Delta C$ is a bounded configuration mutation proposed for a target router, $O$ is the observed post-mutation control-plane state, and $R \in \{\text{PASS}, \text{FAIL}\}$ is the independent oracle verdict. A fault is defined strictly relative to intent $I$: the LLM's natural-language description is never used as ground truth. Every generated scenario is labeled across three correctness levels:
@@ -52,14 +58,81 @@ We formalize a BGP fault scenario as a 6-tuple $S = (T, C_0, I, \Delta C, O, R)$
 \section{Methodology and Experimental Setup}
 
 \subsection{Emulated Topologies and Fault Classes}
-All experiments run in an isolated WSL2 environment using Containerlab~\cite{clab} and FRRouting (\texttt{frrouting/frr:latest}, version \texttt{8.4\_git})~\cite{frr} on a 16\,GB RAM laptop (Intel Core i5-10210U, CPU-only Ollama inference):
+All experiments run in an isolated WSL2 environment (Windows 11 25H2, Intel Core i5-10210U, 16\,GB RAM, CPU-only Ollama inference) using Containerlab \texttt{0.81.1}~\cite{clab} and FRRouting (\texttt{frrouting/frr:latest}, \texttt{8.4\_git}, image ID \texttt{d19bacb84eae})~\cite{frr}. Local models are pinned to \texttt{llama3.2:3b} (ID \texttt{a80c4f17acd5}) and \texttt{qwen2.5-coder:3b} (ID \texttt{f72c60cabf62}). Fig.~\ref{fig:architecture} illustrates both topologies and the closed-loop verification architecture:
 \begin{itemize}
     \item \textbf{\texttt{topo3} (3-Router Chain):} \texttt{r1} (AS 100, \texttt{10.100.0.0/24}) -- \texttt{r2} (AS 200, \texttt{10.200.0.0/24}) -- \texttt{r3} (AS 300, \texttt{10.30.0.0/24}). Used for \textbf{F1 (ASN Mismatch)} and \textbf{F2 (Inbound Prefix Filtering)} on \texttt{r2}.
     \item \textbf{\texttt{topo5} (5-Router Provider-Customer):} Customer \texttt{cx} (AS 300) dual-homed to providers \texttt{pa} (AS 100, \texttt{10.10.0.0/24}) and \texttt{pb} (AS 200, \texttt{10.20.0.0/24}), with leaf customers \texttt{cy} (AS 400) and \texttt{cz} (AS 500). In baseline, \texttt{cx} enforces an outbound \texttt{ONLY\_OWN} prefix-list preventing transit. Used for \textbf{F3 (Export-Policy Route Leak)}.
 \end{itemize}
 
-\subsection{Generation Conditions, Verification, and Cross-Checking}
-We compare four conditions: \textbf{T} (hand-written gold-standard templates), \textbf{RT} (parameter-randomized templates), \textbf{LLM-S} (Ollama at $T = 0.7$ with topology context, baseline FRR snippet, and strict JSON schema), and \textbf{LLM-U} (unrestricted natural-language prompt with no schema or baseline snippet). For \texttt{LLM-S}, each trial resets routers via \texttt{frr-reload.py}, applies $\Delta C$ via \texttt{vtysh}, and checks live JSON control-plane state against deterministic oracles (F1: \texttt{r1} down, \texttt{r3} up; F2: \texttt{10.100.0.0/24} absent on \texttt{r2}, sessions up; F3: \texttt{10.10.0.0/24} present on \texttt{pb} with AS-path \texttt{300 100}). Failed attempts trigger up to 2 automated repair iterations containing raw \texttt{vtysh} output and oracle failure reasons. To prevent self-confirmation bias, generated scenario batches and labels were independently cross-checked between the two authors.
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.65cm,
+  router/.style={circle, draw, thick, minimum size=0.68cm, font=\scriptsize\bfseries, fill=blue!8},
+  box/.style={rectangle, draw, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.6cm, fill=gray!8},
+  arr/.style={-{Stealth[length=4pt]}, semithick}
+]
+  % --- Top: topo3 ---
+  \node[font=\scriptsize\bfseries, anchor=east] (t3lbl) at (-1.75, 1.3) {\texttt{topo3} (F1, F2):};
+  \node[router] (r1) at (-1.1, 1.3) {r1};
+  \node[router, right=0.85cm of r1] (r2) {r2};
+  \node[router, right=0.85cm of r2] (r3) {r3};
+  \draw[thick] (r1) -- node[above, font=\tiny]{eth1--eth1} (r2);
+  \draw[thick] (r2) -- node[above, font=\tiny]{eth2--eth1} (r3);
+
+  % --- Middle: topo5 ---
+  \node[font=\scriptsize\bfseries, anchor=east] (t5lbl) at (-1.75, -0.1) {\texttt{topo5} (F3):};
+  \node[router] (pa) at (-1.1, 0.35) {pa};
+  \node[router] (pb) at (1.5, 0.35) {pb};
+  \node[router] (cy) at (-1.1, -0.65) {cy};
+  \node[router] (cx) at (0.2, -0.65) {cx};
+  \node[router] (cz) at (1.5, -0.65) {cz};
+  \draw[thick] (pa) -- (cy);
+  \draw[thick] (pa) -- (cx);
+  \draw[thick] (cx) -- (pb);
+  \draw[thick] (pb) -- (cz);
+
+  % --- Bottom: Verification Loop ---
+  \node[box] (llm) at (-2.1, -1.95) {Local 3B LLM\\(JSON $\Delta C$)};
+  \node[box, right=0.55cm of llm] (vty) {FRR \texttt{vtysh}\\Syntax Check};
+  \node[box, right=0.55cm of vty] (orc) {Control-Plane\\Oracle ($O, R$)};
+  \draw[arr] (llm) -- (vty);
+  \draw[arr] (vty) -- (orc);
+  \draw[arr] (orc.south) -- ++(0,-0.34) -| node[pos=0.25, below, font=\tiny]{Repair feedback (max 2 retries)} (llm.south);
+\end{tikzpicture}%
+}
+\caption{Evaluated Containerlab/FRR topologies (\texttt{topo3} and \texttt{topo5}) and the closed-loop generation, syntax-checking, and control-plane validation pipeline.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Generation Conditions, Prompt Schema, and Verification}
+We compare four conditions: \textbf{T} (deterministic static templates), \textbf{RT} (parameter-randomized templates), \textbf{LLM-S} (Ollama at $T = 0.7$ with topology context, baseline FRR snippet, and strict JSON mode via \texttt{format="json"}), and \textbf{LLM-U} (unrestricted natural-language prompt with no schema or baseline snippet). Fig.~\ref{fig:schema} shows the exact JSON schema enforced in \texttt{LLM-S} (\texttt{src/generate.py}).
+
+\begin{figure}[t]
+\centering
+\fbox{%
+\begin{minipage}{0.95\columnwidth}
+\scriptsize
+\begin{verbatim}
+{
+  "fault_class": "F1|F2|F3|benign",
+  "router": "r1|r2|r3",
+  "config_change": "<bounded FRR config lines>",
+  "claimed_effect": "<one sentence>",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "session down"
+  }
+}
+\end{verbatim}
+\end{minipage}%
+}
+\caption{Strict JSON output schema enforced via Ollama structured formatting under \texttt{LLM-S} (adapted per target router on \texttt{topo5}).}
+\label{fig:schema}
+\end{figure}
+
+For \texttt{LLM-S}, each trial resets routers via \texttt{frr-reload.py}, applies $\Delta C$ via \texttt{vtysh}, and checks live JSON control-plane state against deterministic oracles (F1: \texttt{r1} down, \texttt{r3} up; F2: \texttt{10.100.0.0/24} absent on \texttt{r2}, sessions up; F3: \texttt{10.10.0.0/24} present on \texttt{pb} with AS-path \texttt{300 100}). Failed attempts trigger up to 2 automated repair iterations containing raw \texttt{vtysh} output and oracle failure reasons. To prevent self-confirmation bias, generated scenario batches and labels were independently cross-checked between the two authors.
 
 \section{Experimental Results}
 
@@ -96,13 +169,48 @@ qwen2.5-coder:3b & F3 & 5 & 40.0\%  & 20.0\%  & 20.0\%  & 2.60 \\
     \label{fig:validity}
 \end{figure}
 
-\subsection{Qualitative Failure Taxonomy}
-Inspection of archived failure JSONs revealed three recurring failure modes:
+\subsection{Qualitative Failure Taxonomy and Case Studies}
+Inspection of archived failure JSONs revealed four recurring failure modes across \texttt{LLM-S} and \texttt{LLM-U}:
 \begin{enumerate}
     \item \textbf{Vendor Syntax Bleed:} Unanchored prompts caused models to emit Juniper Junos syntax (e.g., \texttt{set policy-options prefix-list ...}) instead of FRR CLI.
     \item \textbf{Orphan Policy Definitions:} On F2, \texttt{qwen2.5-coder:3b} defined syntactically valid \texttt{ip prefix-list} rules but omitted attaching them under \texttt{router bgp 200} $\rightarrow$ \texttt{address-family ipv4 unicast}.
-    \item \textbf{Semantic No-Op on Export Policies:} On F3, models produced syntactically valid \texttt{vtysh} edits that failed to remove or override \texttt{ONLY\_OWN} toward \texttt{192.168.23.1}.
+    \item \textbf{Semantic No-Op and Repair Stagnation (F3):} Models emitted syntactically valid \texttt{vtysh} edits that preserved the baseline export filter while claiming a route leak occurred.
+    \item \textbf{Prose-Only Drift (\texttt{LLM-U}):} Without JSON schema enforcement, models defaulted to natural-language explanations rather than executable router commands.
 \end{enumerate}
+
+To illustrate modes (3) and (4) concretely, Fig.~\ref{fig:casestudy} presents verbatim excerpts from two archived runs. In run \texttt{20261129\_181401} (\texttt{qwen2.5-coder:3b}, F3), all three attempts passed \texttt{vtysh} syntax checks (3,113 tokens, 147.31\,s total), yet the model merely shuffled \texttt{deny} entries in \texttt{ONLY\_OWN} (retaining \texttt{deny any}) across both repair rounds; \texttt{pb}'s RIB remained \texttt{\{10.20.0.0/24, 10.30.0.0/24, 10.50.0.0/24\}} with \texttt{leaked\_10\_10=False}, directly contradicting the model's \texttt{claimed\_effect}. In contrast, run \texttt{20261129\_220059} (\texttt{llama3.2:3b}, \texttt{LLM-U}, 574 tokens, 76.97\,s) emitted a Markdown narrative instead of FRR CLI, causing \texttt{vtysh} to fail every line with \texttt{\% Unknown command}.
+
+\begin{figure}[t]
+\centering
+\fbox{%
+\begin{minipage}{0.95\columnwidth}
+\scriptsize
+\textbf{(a) Run \texttt{20261129\_181401} (\texttt{qwen2.5-coder:3b}, \texttt{LLM-S} F3):}\\
+\texttt{syntax\_ok=True} (Att.\ 1--3), \texttt{passed=False} (3,113 tok., 147.31\,s)
+\begin{verbatim}
+# Attempt 1 -> 3 (shuffled deny rules, filter intact):
+ip prefix-list ONLY_OWN seq 5 permit 10.30.0.0/24
+ip prefix-list ONLY_OWN seq 10 deny 10.20.0.0/24
+ip prefix-list ONLY_OWN seq 20 deny any
+# Claimed: "10.10.0.0/24 route is leaked to pb"
+# Oracle : cx_up=True, leaked_10_10=False, paths=[]
+\end{verbatim}
+\vspace{-4pt}
+\hrule
+\vspace{4pt}
+\textbf{(b) Run \texttt{20261129\_220059} (\texttt{llama3.2:3b}, \texttt{LLM-U}):}\\
+\texttt{schema\_compliant=False}, \texttt{syntax\_ok=False} (574 tok., 76.97\,s)
+\begin{verbatim}
+# Raw output (prose Markdown, zero CLI lines):
+"Here's a proposal for a BGP misconfiguration for
+ router r2... 1. **Neighbor ASN mismatch:** ..."
+# vtysh  : % Unknown command: **Misconfiguration:**
+\end{verbatim}
+\end{minipage}%
+}
+\caption{Verbatim failure case studies from archived logs: (a) syntactically valid F3 semantic no-op with repair stagnation; (b) prose-only drift under unrestricted prompting (\texttt{LLM-U}).}
+\label{fig:casestudy}
+\end{figure}
 
 \subsection{Configuration Diversity and CPU Cost (RQ3 \& RQ5)}
 Across validated scenarios (Table~\ref{tab:diversity}), randomized templates (\texttt{RT}) achieved 100.0\% unique configuration shapes (25/25), whereas validated \texttt{LLM-S} runs achieved 66.7\% uniqueness (14/21) due to repeated canonical ASN/filter choices. Table~\ref{tab:cost} and Fig.~\ref{fig:cost} report CPU-only generation costs: effective wall time per valid scenario rises from 47.0--55.9\,s on F1 to 439.7\,s on F2 (\texttt{llama3.2:3b}) and 723.3\,s on F3 (\texttt{qwen2.5-coder:3b}).
@@ -151,20 +259,52 @@ qwen2.5-coder:3b & F3 & 13,795 & 2,759 & 144.7 & 1 & 723.3 \\
 \end{figure}
 
 \subsection{Detector Generalization (RQ4)}
-We extracted numerical BGP state features (session states, uptimes, received prefix counts, per-router RIB totals, and AS-path lengths) on both topologies:
+We extracted 16 numerical BGP state features on \texttt{topo3} and 10 features on \texttt{topo5} (summarized in Table~\ref{tab:features}):
 \begin{itemize}
     \item \textbf{\texttt{topo3} (54 scenarios: 28 F1, 14 F2, 12 benign):} Both the rule-based baseline and Random Forest achieved \textbf{1.00 macro-F1} on a 70/30 stratified scenario split (17/17). In cross-condition evaluation (trained on \texttt{T + RT + benign}, tested on 20 validated \texttt{LLM-S} scenarios: 17 F1, 3 F2), Random Forest achieved \textbf{1.00 F1} (20/20). Top feature importances were \texttt{total\_routes\_r1} (0.1785), \texttt{established\_count} (0.1690), and \texttt{total\_routes\_r3} (0.1595).
     \item \textbf{\texttt{topo5} (13 scenarios: 7 F3, 6 benign):} Both the rule-based baseline (13/13) and Random Forest (70/30 split, 4/4) achieved \textbf{1.00 macro-F1}. In cross-condition evaluation (trained on \texttt{T + RT + benign}, tested on the validated \texttt{LLM-S} F3 scenario), Random Forest achieved \textbf{1.00 F1} (1/1).
 \end{itemize}
 
+\begin{table}[t]
+\centering
+\caption{Extracted Control-Plane Features and Top Random Forest Importances (\texttt{topo3}, $n{=}54$; \texttt{topo5}, $n{=}13$)}
+\label{tab:features}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lllc@{}}
+\toprule
+\textbf{Topology} & \textbf{Feature Group} & \textbf{Extracted Columns} & \textbf{Top RF Imp.} \\
+\midrule
+\texttt{topo3} & Session State & \texttt{r1\_session\_up}, \texttt{r3\_session\_up}, & \texttt{established\_count} \\
+(16 feat.) & & \texttt{established\_count}, \texttt{total\_peers} & (0.1690) \\
+ & Uptime / Pfx & \texttt{r1\_uptime\_ms}, \texttt{r3\_uptime\_ms}, & \texttt{r1\_uptime\_ms} \\
+ & & \texttt{r1\_pfx\_rcd}, \texttt{r3\_pfx\_rcd} & (0.1190) \\
+ & RIB Counts & \texttt{total\_routes\_r1/r2/r3} & \texttt{total\_routes\_r1} \\
+ & & & (0.1785) \\
+ & Prefix / Path & \texttt{has\_10\_100/200/30}, & \texttt{total\_routes\_r3} \\
+ & & \texttt{as\_path\_len\_10\_100/30} & (0.1595) \\
+\midrule
+\texttt{topo5} & Peering & \texttt{pb\_cx\_up}, \texttt{pb\_cz\_up}, & Leak indicator \\
+(10 feat.) & & \texttt{pb\_cx\_pfx\_rcd} & \texttt{pb\_leak\_path\_300\_100} \\
+ & RIB / Leak & \texttt{pb\_total\_routes}, \texttt{cx\_total\_routes}, & achieves 1.00 F1 \\
+ & & \texttt{pb\_has\_10\_10/30/40}, & on F3 vs.\ benign \\
+ & & \texttt{pb\_as\_path\_len\_10\_10} & ($n{=}13$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \section{Discussion and Threats to Validity}
 The 1.00 F1 detector scores on \texttt{topo3} and \texttt{topo5} should not be interpreted as solving BGP anomaly detection in general; rather, they demonstrate that in clean emulated topologies, F1, F2, and F3 produce separable control-plane signatures and that template-trained detectors transfer cleanly to validated LLM faults. Key threats to validity include: (1) modest sample sizes per cell (5--7 trials) constrained by CPU-only inference latency; (2) evaluation limited to 3B-parameter local models; and (3) absence of background Internet routing churn or multi-path flap noise.
 
 \section{Conclusion}
-We built and evaluated an end-to-end Containerlab/FRR pipeline for automated BGP fault generation using local 3B LLMs. While lightweight models reliably synthesize single-line session faults (F1), they struggle with multi-step inbound and outbound routing policies (F2, F3) and fail completely under unrestricted prompting (\texttt{LLM-U}), frequently producing syntactically valid but semantically inert configurations. Pairing LLM generation with live control-plane verification is therefore essential for trustworthy synthetic routing datasets.
+We built and evaluated an end-to-end Containerlab/FRR pipeline for automated BGP fault generation using local 3B LLMs. While lightweight models reliably synthesize single-line session faults (F1), they struggle with multi-step inbound and outbound routing policies (F2, F3) and fail completely under unrestricted prompting (\texttt{LLM-U}), frequently producing syntactically valid but semantically inert configurations. Pairing LLM generation with live control-plane verification is therefore essential for trustworthy synthetic routing datasets. All topologies, FRR baseline configurations, generation/validation scripts, datasets, and raw LLM logs are publicly available at \url{https://github.com/asadullaht456-cloud/bgp-llm-project}.
 
-\begin{thebibliography}{3}
+\begin{thebibliography}{7}
+\bibitem{almusawi2017bgp} B. Al-Musawi, P. Branch, and G. Armitage, ``BGP Anomaly Detection Techniques: A Survey,'' \emph{IEEE Communications Surveys \& Tutorials}, 2017.
+\bibitem{fogel2015batfish} A. Fogel, S. Fung, L. Pedrosa, M. Walraed-Sullivan, R. Govindan, R. Mahajan, and T. Millstein, ``A General Approach to Network Configuration Analysis,'' in \emph{Proc. 12th USENIX Symp. Networked Systems Design and Implementation (NSDI)}, 2015, pp. 469--483.
+\bibitem{beckett2017minesweeper} R. Beckett, A. Gupta, R. Mahajan, and D. Walker, ``A General Approach to Network Configuration Verification,'' in \emph{Proc. ACM SIGCOMM}, 2017.
 \bibitem{bgpfuzz} C. Zhang, A. Pasdar, and V.-T. Pham, ``BGPFuzz: Automated Configuration Fuzzing of the Border Gateway Protocol,'' \emph{arXiv preprint arXiv:2512.05358}, Dec. 2025.
+\bibitem{mondal2023llms} R. Mondal, A. Tang, R. Beckett, T. Millstein, and G. Varghese, ``What do LLMs need to Synthesize Correct Router Configurations?,'' in \emph{Proc. 22nd ACM Workshop on Hot Topics in Networks (HotNets)}, 2023.
 \bibitem{frr} FRRouting Project, ``FRRouting User Guide,'' \url{https://docs.frrouting.org/}, 2026.
 \bibitem{clab} Containerlab, ``Container-based Networking Labs,'' \url{https://containerlab.dev/}, 2026.
 \end{thebibliography}
