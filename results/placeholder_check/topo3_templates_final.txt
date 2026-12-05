@@ -1,0 +1,15 @@
+================ TASK 3a FINAL: topo3 T & RT F1 & F2 ================
+[1m╭[0m[1m───────────────[0m[1m┬[0m[1m──────────────────────[0m[1m┬[0m[1m─────────[0m[1m┬[0m[1m───────────────────[0m[1m╮[0m
+[1m│[0m[1m      Name     [0m[1m│[0m[1m      Kind/Image      [0m[1m│[0m[1m  State  [0m[1m│[0m[1m   IPv4/6 Address  [0m[1m│[0m
+[1m├[0m[1m───────────────[0m[1m┼[0m[1m──────────────────────[0m[1m┼[0m[1m─────────[0m[1m┼[0m[1m───────────────────[0m[1m┤[0m
+│ clab-topo3-r1 │ linux                │ running │ 172.20.20.2       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::2 │
+├───────────────┼──────────────────────┼─────────┼───────────────────┤
+│ clab-topo3-r2 │ linux                │ running │ 172.20.20.3       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::3 │
+├───────────────┼──────────────────────┼─────────┼───────────────────┤
+│ clab-topo3-r3 │ linux                │ running │ 172.20.20.4       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::4 │
+╰───────────────┴──────────────────────┴─────────┴───────────────────╯
+T F1 T_F1_asn_mismatch.json: syntax_ok=True passed=True (PASS)
+T F2 T_F2_prefix_filter.json: syntax_ok=True passed=True (PASS)

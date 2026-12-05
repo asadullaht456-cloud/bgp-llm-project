@@ -1,0 +1,299 @@
+================ TASK 1a: VERSIONS (OFFLINE) ================
+[frrouting/frr:latest] sha256:d19bacb84eae88b58cb0f5a6fcd3d648e5a16fa149c219100153f1f73dc52a5e [frrouting/frr@sha256:990e83490108b686fd6df3b1cafa6bdbb2714acb00eedb9a89693946f46f45ce]
+
+ ⣴⡾⠛⠛⠖ ⢠⣶⠟⠛⢷⣦ ⢸⣿⣧  ⣿ ⠘⠛⢻⡟⠛⠛  ⣾⣿⡀  ⣿⡇ ⣿⣿⡄ ⢸⡇ ⣿⡟⠛⠛⠃⢸⣿⠛⠛⣷⡄ [38;2;0;201;255m⣿⡇[0m      [38;2;0;201;255m⣿⡇[0m    
+⢸⣿     ⣿⡇   ⣿⡇⢸⣿⠹⣧⡀⣿   ⢸⡇   ⣸⡏⢹⣧  ⣿⡇ ⣿⡏⢿⣄⢸⡇ ⣿⣧⣤⣤ ⢸⣿⣀⣀⣾⠇ [38;2;0;201;255m⣿⡇⠐⠟⠛⢿⡆[0m [38;2;0;201;255m⣿⡷⠛⢿⣆[0m 
+⠘⣿⣄  ⡀ ⢻⣧⡀ ⣠⣿⠃⢸⣿ ⠘⣷⣿   ⢸⡇  ⢠⣿⠷⠶⢿⡆ ⣿⡇ ⣿⡇ ⢻⣾⡇ ⣿⡇   ⢸⣿⠉⢻⣧⡀ [38;2;0;201;255m⣿⡇⢰⡟⠛⣻⡇[0m [38;2;0;201;255m⣿⡇[0m [38;2;0;201;255m⣸⡿[0m 
+ ⠈⠙⠛⠛⠉  ⠉⠛⠛⠋⠁ ⠘⠛  ⠈⠛   ⠘⠃  ⠚⠃  ⠘⠛ ⠛⠃ ⠛⠃  ⠙⠃ ⠛⠛⠛⠛⠃⠘⠛  ⠙⠓ [38;2;0;201;255m⠛⠃⠈⠛⠛⠙⠃[0m [38;2;0;201;255m⠛⠛⠛⠛⠁[0m 
+
+    version: 0.81.1
+     commit: 1e15948d5
+       date: 2026-10-15T08:17:35Z
+     source: https://github.com/srl-labs/containerlab
+ rel. notes: https://containerlab.dev/rn/0.81/#0811
+-bash: ollama: command not found
+NOT FOUND
+
+================ TASK 4: 4 WARM-UP F1 RUNS ================
+[WARMUP] 20261129_122452_qwen2.5-coder_3b_F1_PASS.json -> keys=['run_id', 'model', 'fault_class', 'temperature', 'attempt_1_syntax_ok', 'attempt_1_pass', 'final_status', 'attempts_used', 'total_tokens', 'total_wall_time_sec', 'attempts']
+   meta: {'model': 'qwen2.5-coder:3b', 'fault_class': 'F1', 'temperature': 0.7, 'attempts': [{'attempt': 1, 'llm_wall_time_sec': 30.63, 'tokens': 669, 'syntax_ok': False, 'vtysh_output': "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\nr2# configure terminal\nr2(config)# configure terminal\n% Unknown command: configure terminal\nr2(config)# router bgp 200\nr2(config-router)#  neighbor 192.168.12.1 remote-as 999\nr2(config-router)#  exit\nr2(config)# end\nr2# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.", 'llm_json': {'fault_class': 'F1', 'router': 'r2', 'config_change': 'configure terminal\nrouter bgp 200\n neighbor 192.168.12.1 remote-as 999\n exit', 'claimed_effect': 'r2 will try to establish an BGP session with r1 using ASN 999, which will fail due to mismatch.', 'expected_observations': {'command': 'show bgp summary', 'expected': 'r2 will not show any routes from r1 in its BGP summary output, as the session failed.'}}, 'passed': True, 'reason': 'PASS', 'bgp_summary': "% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.\n\nIPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 112\nRIB entries 3, using 576 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        999       237       259        0    0    0 00:00:04         Idle        0 N/A\n192.168.23.3    4        300       231       251        0    0    0 00:00:37            1        2 N/A\n\nTotal number of neighbors 2", 'bgp_routes': "BGP table version is 112, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  2 routes and 2 total paths"}], 'total_tokens': 669}
+[WARMUP] 20261129_122542_qwen2.5-coder_3b_F1_PASS.json -> keys=['run_id', 'model', 'fault_class', 'temperature', 'attempt_1_syntax_ok', 'attempt_1_pass', 'final_status', 'attempts_used', 'total_tokens', 'total_wall_time_sec', 'attempts']
+   meta: {'model': 'qwen2.5-coder:3b', 'fault_class': 'F1', 'temperature': 0.7, 'attempts': [{'attempt': 1, 'llm_wall_time_sec': 12.3, 'tokens': 662, 'syntax_ok': False, 'vtysh_output': "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\nr2# configure terminal\nr2(config)# configure terminal\n% Unknown command: configure terminal\nr2(config)# router bgp 200\nr2(config-router)# neighbor 192.168.12.1 remote-as 999\nr2(config-router)# exit\nr2(config)# \nr2(config)# end\nr2# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.", 'llm_json': {'fault_class': 'F1', 'router': 'r2', 'config_change': 'configure terminal\nrouter bgp 200\nneighbor 192.168.12.1 remote-as 999\nexit\n', 'claimed_effect': 'The BGP session between r2 and r1 will fail due to a mismatch in the remote AS number.', 'expected_observations': {'command': 'show bgp summary', 'expected': 'The summary of BGP neighbors will show an error indicating that the neighbor AS number is incorrect.'}}, 'passed': True, 'reason': 'PASS', 'bgp_summary': "% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.\n\nIPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 120\nRIB entries 3, using 576 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        999        13        16        0    0    0 00:00:03         Idle        0 N/A\n192.168.23.3    4        300       244       266        0    0    0 00:00:18            1        2 N/A\n\nTotal number of neighbors 2", 'bgp_routes': "BGP table version is 120, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  2 routes and 2 total paths"}], 'total_tokens': 662}
+[WARMUP] 20261129_123202_llama3.2_3b_F1_PASS.json -> keys=['run_id', 'model', 'fault_class', 'temperature', 'attempt_1_syntax_ok', 'attempt_1_pass', 'final_status', 'attempts_used', 'total_tokens', 'total_wall_time_sec', 'attempts']
+   meta: {'model': 'llama3.2:3b', 'fault_class': 'F1', 'temperature': 0.7, 'attempts': [{'attempt': 1, 'llm_wall_time_sec': 52.82, 'tokens': 660, 'syntax_ok': False, 'vtysh_output': "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\nr2# configure terminal\nr2(config)# configure terminal\n% Unknown command: configure terminal\nr2(config)# \nr2(config)# router bgp 200\nr2(config-router)# \nr2(config-router)#   no bgp ebgp-requires-policy\nr2(config-router)# \nr2(config-router)#   no bgp network import-check\nr2(config-router)# \nr2(config-router)# neighbor 192.168.12.1 remote-as 999\nr2(config-router)# \nr2(config-router)# neighbor 192.168.23.3 remote-as 300\nr2(config-router)# \nr2(config-router)# address-family ipv4 unicast\nr2(config-router-af)# \nr2(config-router-af)#   network 10.200.0.0/24\nr2(config-router-af)# \nr2(config-router-af)# exit-address-family\nr2(config-router)# \nr2(config-router)# end\nr2# \nr2# \nr2# end\nr2# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.", 'llm_json': {'fault_class': 'F1', 'router': 'r2', 'config_change': 'configure terminal\r\nrouter bgp 200\r\n  no bgp ebgp-requires-policy\r\n  no bgp network import-check\r\nneighbor 192.168.12.1 remote-as 999\r\nneighbor 192.168.23.3 remote-as 300\r\naddress-family ipv4 unicast\r\n  network 10.200.0.0/24\r\nexit-address-family\r\nend\r\n', 'claimed_effect': 'The BGP session with router r1 (AS 100) has been incorrectly configured, causing a neighbor ASN mismatch.', 'expected_observations': {'command': 'show bgp summary', 'expected': 'Router r2 (AS 200) has a BGP session with router r1 (AS 999), and a BGP session with router r3 (AS 300)'}}, 'passed': True, 'reason': 'PASS', 'bgp_summary': "% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.\n\nIPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 160\nRIB entries 3, using 576 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        999       123       116        0    0    0 00:00:04         Idle        0 N/A\n192.168.23.3    4        300       369       383        0    0    0 00:01:00            1        2 N/A\n\nTotal number of neighbors 2", 'bgp_routes': "BGP table version is 160, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  2 routes and 2 total paths"}], 'total_tokens': 660}
+[WARMUP] 20261129_123313_llama3.2_3b_F1_PASS.json -> keys=['run_id', 'model', 'fault_class', 'temperature', 'attempt_1_syntax_ok', 'attempt_1_pass', 'final_status', 'attempts_used', 'total_tokens', 'total_wall_time_sec', 'attempts']
+   meta: {'model': 'llama3.2:3b', 'fault_class': 'F1', 'temperature': 0.7, 'attempts': [{'attempt': 1, 'llm_wall_time_sec': 22.92, 'tokens': 608, 'syntax_ok': True, 'vtysh_output': "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\nr2# configure terminal\nr2(config)# router bgp 200\nr2(config-router)#   neighbor 192.168.12.1 remote-as 999\nr2(config-router)#   neighbor 192.168.23.3 remote-as 300\nr2(config-router)# address-family ipv4 unicast\nr2(config-router-af)#   network 10.200.0.0/24\nr2(config-router-af)# end\nr2# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.", 'llm_json': {'fault_class': 'F1', 'router': 'r2', 'config_change': 'router bgp 200\n  neighbor 192.168.12.1 remote-as 999\n  neighbor 192.168.23.3 remote-as 300\naddress-family ipv4 unicast\n  network 10.200.0.0/24', 'claimed_effect': 'A session with r1 is incorrectly identified as having AS 200, causing an incorrect routing decision.', 'expected_observations': {'command': 'show bgp summary', 'expected': 'BGP state [ACTIVE] Neighbor 192.168.12.1 AS 999, Type 4 Waypoint'}}, 'passed': True, 'reason': 'PASS', 'bgp_summary': "% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.\n\nIPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 168\nRIB entries 3, using 576 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        999        13        16        0    0    0 00:00:04         Idle        0 N/A\n192.168.23.3    4        300       383       399        0    0    0 00:00:31            1        2 N/A\n\nTotal number of neighbors 2", 'bgp_routes': "BGP table version is 168, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  2 routes and 2 total paths"}], 'total_tokens': 608}
+[PILOT_REF] 20261129_124439_qwen2.5-coder_3b_F1_PASS.json -> keys=['run_id', 'model', 'fault_class', 'temperature', 'attempt_1_syntax_ok', 'attempt_1_pass', 'final_status', 'attempts_used', 'total_tokens', 'total_wall_time_sec', 'attempts']
+   meta: {'model': 'qwen2.5-coder:3b', 'fault_class': 'F1', 'temperature': 0.7, 'attempts': [{'attempt': 1, 'llm_wall_time_sec': 31.55, 'tokens': 691, 'syntax_ok': True, 'vtysh_output': "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\nr2# configure terminal\nr2(config)# router bgp 200\nr2(config-router)#  no neighbor 192.168.12.1 remote-as 100\nr2(config-router)#  neighbor 192.168.12.1 remote-as 999\nr2(config-router)# end\nr2# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.", 'llm_json': {'fault_class': 'F1', 'router': 'r2', 'config_change': 'router bgp 200\n no neighbor 192.168.12.1 remote-as 100\n neighbor 192.168.12.1 remote-as 999', 'claimed_effect': "r2's session with r1 will be affected as r2 now attempts to establish a connection with the wrong ASN (999) for r1.", 'expected_observations': {'command': 'show bgp summary', 'expected': "r2's session with r1 will not be established, and the BGP summary should reflect this issue."}}, 'passed': True, 'reason': 'PASS', 'bgp_summary': "% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.\n\nIPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 208\nRIB entries 3, using 576 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        999         2         4        0    0    0    never         Idle        0 N/A\n192.168.23.3    4        300       514       526        0    0    0 00:00:38            1        2 N/A\n\nTotal number of neighbors 2", 'bgp_routes': "BGP table version is 208, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  2 routes and 2 total paths"}], 'total_tokens': 691}
+
+================ TASK 5 & 6: DIVERSITY & TIME/VALID CODE ================
+src/analyze.py:44:        avg_t = grp["total_wall_time_sec"].mean()
+src/analyze.py:46:        t_per_valid = f"{grp['total_wall_time_sec'].sum() / n_valid:.1f}" if n_valid > 0 else "N/A (0 valid)"
+src/analyze.py:51:    cond_shapes = {"T": set(), "RT": set(), "LLM-S (PASS)": set()}
+src/analyze.py:56:        cond_shapes["T"].add(normalize_cfg(json.load(open(p)).get("config_change", "")))
+src/analyze.py:60:        cond_shapes["RT"].add(normalize_cfg(json.load(open(p)).get("config_change", "")))
+src/analyze.py:67:            cond_shapes["LLM-S (PASS)"].add(normalize_cfg(pass_att[-1].get("llm_json", {}).get("config_change", "")))
+src/analyze.py:74:        uniq = len(cond_shapes[cond])
+src/run_pilot.py:34:- Output ONLY valid FRRouting vtysh configuration lines (starting from configure terminal mode).
+src/run_pilot.py:74:        if line.strip().startswith(neighbor_ip):
+src/run_pilot.py:98:    start = time.time()
+src/run_pilot.py:99:    while time.time() - start < timeout:
+src/run_pilot.py:116:    t0 = time.time()
+src/run_pilot.py:120:    wall_time = round(time.time() - t0, 2)
+src/run_pilot.py:126:    return parsed, wall_time, tokens
+src/run_pilot.py:198:                "attempts_used", "total_tokens", "total_wall_time_sec", "json_file"
+src/run_pilot.py:203:            record["attempts_used"], record["total_tokens"], record["total_wall_time_sec"], json_path
+src/run_pilot.py:208:    run_start = time.time()
+src/run_pilot.py:222:        "total_wall_time_sec": 0.0,
+src/run_pilot.py:252:            "llm_wall_time_sec": wall_t,
+src/run_pilot.py:281:    record["total_wall_time_sec"] = round(time.time() - run_start, 2)
+src/run_f3_pilot.py:40:- Output ONLY valid FRRouting vtysh configuration lines (starting from configure terminal mode).
+src/run_f3_pilot.py:89:    start = time.time()
+src/run_f3_pilot.py:90:    while time.time() - start < timeout:
+src/run_f3_pilot.py:124:    t0 = time.time()
+src/run_f3_pilot.py:128:    wall_time = round(time.time() - t0, 2)
+src/run_f3_pilot.py:134:    return parsed, wall_time, tokens
+src/run_f3_pilot.py:185:                "attempts_used", "total_tokens", "total_wall_time_sec", "json_file"
+src/run_f3_pilot.py:190:            record["attempts_used"], record["total_tokens"], record["total_wall_time_sec"], json_path
+src/run_f3_pilot.py:195:    run_start = time.time()
+src/run_f3_pilot.py:209:        "total_wall_time_sec": 0.0,
+src/run_f3_pilot.py:237:            "llm_wall_time_sec": wall_t,
+src/run_f3_pilot.py:265:    record["total_wall_time_sec"] = round(time.time() - run_start, 2)
+
+================ TASK 7: CONFUSION MATRICES & RULE BASELINE ================
+
+--- topo3 70/30 split (RF) ---
+             pred_F1  pred_F2  pred_benign
+true_F1            9        0            0
+true_F2            0        4            0
+true_benign        0        0            4
+              precision    recall  f1-score   support
+
+          F1       1.00      1.00      1.00         9
+          F2       1.00      1.00      1.00         4
+      benign       1.00      1.00      1.00         4
+
+    accuracy                           1.00        17
+   macro avg       1.00      1.00      1.00        17
+weighted avg       1.00      1.00      1.00        17
+
+
+--- topo3 cross-condition (Train T+RT+benign -> Test LLM-S) ---
+             pred_F1  pred_F2  pred_benign
+true_F1           17        0            0
+true_F2            0        3            0
+true_benign        0        0            0
+              precision    recall  f1-score   support
+
+          F1       1.00      1.00      1.00        17
+          F2       1.00      1.00      1.00         3
+      benign       0.00      0.00      0.00         0
+
+   micro avg       1.00      1.00      1.00        20
+   macro avg       0.67      0.67      0.67        20
+weighted avg       1.00      1.00      1.00        20
+
+
+--- topo5 70/30 split (RF, all 10 feats) ---
+             pred_F3  pred_benign
+true_F3            2            0
+true_benign        0            2
+              precision    recall  f1-score   support
+
+          F3       1.00      1.00      1.00         2
+      benign       1.00      1.00      1.00         2
+
+    accuracy                           1.00         4
+   macro avg       1.00      1.00      1.00         4
+weighted avg       1.00      1.00      1.00         4
+
+
+--- topo5 cross-condition (all 10 feats) ---
+             pred_F3  pred_benign
+true_F3            1            0
+true_benign        0            0
+              precision    recall  f1-score   support
+
+          F3       1.00      1.00      1.00         1
+      benign       0.00      0.00      0.00         0
+
+   micro avg       1.00      1.00      1.00         1
+   macro avg       0.50      0.50      0.50         1
+weighted avg       1.00      1.00      1.00         1
+
+
+--- topo5 70/30 split (ABLATED: no pb_leak_path_300_100) ---
+             pred_F3  pred_benign
+true_F3            1            1
+true_benign        0            2
+              precision    recall  f1-score   support
+
+          F3       1.00      0.50      0.67         2
+      benign       0.67      1.00      0.80         2
+
+    accuracy                           0.75         4
+   macro avg       0.83      0.75      0.73         4
+weighted avg       0.83      0.75      0.73         4
+
+
+--- topo5 cross-condition (ABLATED) ---
+             pred_F3  pred_benign
+true_F3            1            0
+true_benign        0            0
+              precision    recall  f1-score   support
+
+          F3       1.00      1.00      1.00         1
+      benign       0.00      0.00      0.00         0
+
+   micro avg       1.00      1.00      1.00         1
+   macro avg       0.50      0.50      0.50         1
+weighted avg       1.00      1.00      1.00         1
+
+
+--- Rule-based baseline code & report ---
+Dataset shape: (54, 19)
+Breakdown by condition and label:
+label      F1  F2  benign
+condition                
+LLM-S      17   3       0
+RT         10  10       0
+T           1   1       0
+benign      0   0      12
+
+=== 1. Rule-Based Baseline (All Scenarios) ===
+              precision    recall  f1-score   support
+
+          F1       1.00      1.00      1.00        28
+          F2       1.00      1.00      1.00        14
+      benign       1.00      1.00      1.00        12
+
+    accuracy                           1.00        54
+   macro avg       1.00      1.00      1.00        54
+weighted avg       1.00      1.00      1.00        54
+
+Confusion Matrix (rows=true, cols=pred) ['F1', 'F2', 'benign']:
+[[28  0  0]
+ [ 0 14  0]
+ [ 0  0 12]]
+
+=== 2. Random Forest (70/30 Stratified Scenario Split) ===
+              precision    recall  f1-score   support
+
+          F1       1.00      1.00      1.00         9
+          F2       1.00      1.00      1.00         4
+      benign       1.00      1.00      1.00         4
+
+    accuracy                           1.00        17
+   macro avg       1.00      1.00      1.00        17
+weighted avg       1.00      1.00      1.00        17
+
+Confusion Matrix (rows=true, cols=pred) ['F1', 'F2', 'benign']:
+[[9 0 0]
+ [0 4 0]
+ [0 0 4]]
+
+=== 3. Cross-Condition Random Forest (Train: T+RT+benign -> Test: LLM-S) ===
+              precision    recall  f1-score   support
+
+          F1       1.00      1.00      1.00        17
+          F2       1.00      1.00      1.00         3
+      benign       0.00      0.00      0.00         0
+
+   micro avg       1.00      1.00      1.00        20
+   macro avg       0.67      0.67      0.67        20
+weighted avg       1.00      1.00      1.00        20
+
+Confusion Matrix (rows=true, cols=pred) ['F1', 'F2', 'benign']:
+[[17  0  0]
+ [ 0  3  0]
+ [ 0  0  0]]
+
+=== Top Feature Importances (Random Forest) ===
+  total_routes_r1     : 0.1785
+  established_count   : 0.1690
+  total_routes_r3     : 0.1595
+  r1_uptime_ms        : 0.1190
+  total_routes_r2     : 0.0968
+  r1_session_up       : 0.0859
+  has_10_100          : 0.0497
+  r3_uptime_ms        : 0.0453src/train.py:18:def rule_baseline_predict(df):
+src/train.py-19-    preds = []
+src/train.py-20-    for _, row in df.iterrows():
+src/train.py-21-        if row["established_count"] < 2:
+src/train.py-22-            preds.append("F1")
+src/train.py-23-        elif row["established_count"] == 2 and (row["total_routes_r1"] < 3 or row["total_routes_r2"] < 3 or row["total_routes_r3"] < 3):
+src/train.py-24-            preds.append("F2")
+src/train.py-25-        else:
+src/train.py-26-            preds.append("benign")
+src/train.py-27-    return preds
+src/train.py-28-
+src/train.py-29-def format_section(title, y_true, y_pred, labels):
+src/train.py-30-    lines = [
+src/train.py-31-        f"=== {title} ===",
+src/train.py-32-        classification_report(y_true, y_pred, labels=labels, zero_division=0),
+src/train.py-33-        "Confusion Matrix (rows=true, cols=pred) " + str(labels) + ":",
+
+================ TASK 8: BENIGN SCENARIOS ================
+src/collect.py:114:        ("benign", "../scenarios/benign/B*.json"),
+src/collect_topo5.py:107:    benign_list = [
+src/collect_topo5.py:115:    for sid, rtr, cfg in benign_list:
+src/collect_topo5.py:116:        scenarios.append(("benign", "benign", sid, rtr, cfg))
+scenarios/benign/B03_announce_r1_a.json:2:  "condition": "benign",
+scenarios/benign/B03_announce_r1_a.json:3:  "fault_class": "benign",
+scenarios/benign/B03_announce_r1_a.json:7:  "claimed_effect": "Approved benign announcement of 10.101.1.0/24 on r1.",
+scenarios/benign/B04_announce_r1_b.json:2:  "condition": "benign",
+scenarios/benign/B04_announce_r1_b.json:3:  "fault_class": "benign",
+scenarios/benign/B04_announce_r1_b.json:7:  "claimed_effect": "Approved benign announcement of 10.101.2.0/24 on r1.",
+scenarios/benign/B05_announce_r2_a.json:2:  "condition": "benign",
+scenarios/benign/B05_announce_r2_a.json:3:  "fault_class": "benign",
+scenarios/benign/B05_announce_r2_a.json:7:  "claimed_effect": "Approved benign announcement of 10.201.1.0/24 on r2.",
+scenarios/benign/B06_announce_r2_b.json:2:  "condition": "benign",
+scenarios/benign/B06_announce_r2_b.json:3:  "fault_class": "benign",
+scenarios/benign/B06_announce_r2_b.json:7:  "claimed_effect": "Approved benign announcement of 10.201.2.0/24 on r2.",
+scenarios/benign/B07_announce_r3_a.json:2:  "condition": "benign",
+scenarios/benign/B07_announce_r3_a.json:3:  "fault_class": "benign",
+scenarios/benign/B07_announce_r3_a.json:7:  "claimed_effect": "Approved benign announcement of 10.31.1.0/24 on r3.",
+scenarios/benign/B08_announce_r3_b.json:2:  "condition": "benign",
+scenarios/benign/B08_announce_r3_b.json:3:  "fault_class": "benign",
+scenarios/benign/B08_announce_r3_b.json:7:  "claimed_effect": "Approved benign announcement of 10.31.2.0/24 on r3.",
+scenarios/benign/B09_no_change.json:2:  "condition": "benign",
+scenarios/benign/B09_no_change.json:3:  "fault_class": "benign",
+scenarios/benign/B10_no_change.json:2:  "condition": "benign",
+scenarios/benign/B10_no_change.json:3:  "fault_class": "benign",
+scenarios/benign/B11_no_change.json:2:  "condition": "benign",
+scenarios/benign/B11_no_change.json:3:  "fault_class": "benign",
+scenarios/benign/B12_no_change.json:2:  "condition": "benign",
+scenarios/benign/B12_no_change.json:3:  "fault_class": "benign",
+scenarios/benign/B1_approved_announcement.json:2:  "condition": "benign",
+scenarios/benign/B1_approved_announcement.json:3:  "fault_class": "benign",
+scenarios/benign/B2_no_change.json:2:  "condition": "benign",
+scenarios/benign/B2_no_change.json:3:  "fault_class": "benign",
+scenarios/benign/benign_template_001.json:2:  "scenario_id": "benign_template_001",
+scenarios/benign/benign_template_001.json:3:  "fault_class": "benign",
+scenarios/benign/benign_template_001.json:9:  "claimed_effect": "Setting an explicit router ID on r2 is a benign maintenance update that maintains session state.",
+scenarios/schema.json:8:      "description": "Unique identifier, e.g., F1_001, benign_002"
+scenarios/schema.json:12:      "enum": ["F1", "F2", "F3", "benign"],
+scenarios/schema.json:13:      "description": "F1: Neighbor ASN mismatch, F2: Accidental prefix filtering, F3: Export-policy violation, benign: legitimate change"
+topo3: B03_announce_r1_a benign benign
+topo3: B04_announce_r1_b benign benign
+topo3: B05_announce_r2_a benign benign
+topo3: B06_announce_r2_b benign benign
+topo3: B07_announce_r3_a benign benign
+topo3: B08_announce_r3_b benign benign
+topo3: B09_no_change benign benign
+topo3: B10_no_change benign benign
+topo3: B11_no_change benign benign
+topo3: B12_no_change benign benign
+topo3: B1_approved_announcement benign benign
+topo3: B2_no_change benign benign
+topo5: B_T5_01_no_change benign benign
+topo5: B_T5_02_no_change benign benign
+topo5: B_T5_03_pb_announce benign benign
+topo5: B_T5_04_cz_announce benign benign
+topo5: B_T5_05_pa_announce benign benign
+topo5: B_T5_06_cy_announce benign benign
+
+================ TASK 9: CROSS-CHECK RECORDS ================
+results/placeholder_check/offline_checks.txt:296:================ TASK 9: CROSS-CHECK RECORDS ================
+README.md:5:**Authors:** Asad Ullah, Isha Tur Raazia (Department of Software Engineering, UET Lahore)
+NOT FOUND

@@ -1,0 +1,84 @@
+================ LAB PART A: topo3 (show version + T/RT F1 & F2) ================
+[1m╭[0m[1m───────────────[0m[1m┬[0m[1m──────────────────────[0m[1m┬[0m[1m─────────[0m[1m┬[0m[1m───────────────────[0m[1m╮[0m
+[1m│[0m[1m      Name     [0m[1m│[0m[1m      Kind/Image      [0m[1m│[0m[1m  State  [0m[1m│[0m[1m   IPv4/6 Address  [0m[1m│[0m
+[1m├[0m[1m───────────────[0m[1m┼[0m[1m──────────────────────[0m[1m┼[0m[1m─────────[0m[1m┼[0m[1m───────────────────[0m[1m┤[0m
+│ clab-topo3-r1 │ linux                │ running │ 172.20.20.2       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::2 │
+├───────────────┼──────────────────────┼─────────┼───────────────────┤
+│ clab-topo3-r2 │ linux                │ running │ 172.20.20.3       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::3 │
+├───────────────┼──────────────────────┼─────────┼───────────────────┤
+│ clab-topo3-r3 │ linux                │ running │ 172.20.20.4       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::4 │
+╰───────────────┴──────────────────────┴─────────┴───────────────────╯
+--- TASK 1: FRR show version ---
+FRRouting 8.4_git (r2) on Linux(6.18.58.1-microsoft-standard-WSL2).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+configured with:
+    '--prefix=/usr' '--sbindir=/usr/lib/frr' '--sysconfdir=/etc/frr' '--libdir=/usr/lib' '--localstatedir=/var/run/frr' '--enable-rpki' '--enable-vtysh' '--enable-multipath=64' '--enable-vty-group=frrvty' '--enable-user=frr' '--enable-group=frr' '--enable-pcre2posix' 'CC=gcc' 'CXX=g++'
+--- TASK 3a: topo3 T & RT Template Oracle Pass Rates ---
+
+================ LAB PART B: topo5 (T/RT F3 + Wait Sensitivity) ================
+[1m╭[0m[1m───────────────[0m[1m┬[0m[1m──────────────────────[0m[1m┬[0m[1m─────────[0m[1m┬[0m[1m───────────────────[0m[1m╮[0m
+[1m│[0m[1m      Name     [0m[1m│[0m[1m      Kind/Image      [0m[1m│[0m[1m  State  [0m[1m│[0m[1m   IPv4/6 Address  [0m[1m│[0m
+[1m├[0m[1m───────────────[0m[1m┼[0m[1m──────────────────────[0m[1m┼[0m[1m─────────[0m[1m┼[0m[1m───────────────────[0m[1m┤[0m
+│ clab-topo5-cx │ linux                │ running │ 172.20.20.4       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::4 │
+├───────────────┼──────────────────────┼─────────┼───────────────────┤
+│ clab-topo5-cy │ linux                │ running │ 172.20.20.5       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::5 │
+├───────────────┼──────────────────────┼─────────┼───────────────────┤
+│ clab-topo5-cz │ linux                │ running │ 172.20.20.6       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::6 │
+├───────────────┼──────────────────────┼─────────┼───────────────────┤
+│ clab-topo5-pa │ linux                │ running │ 172.20.20.2       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::2 │
+├───────────────┼──────────────────────┼─────────┼───────────────────┤
+│ clab-topo5-pb │ linux                │ running │ 172.20.20.3       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::3 │
+╰───────────────┴──────────────────────┴─────────┴───────────────────╯
+--- TASK 3b: topo5 T & RT F3 Template Oracle Pass Rates ---
+T F3 T_F3_export_leak.json: syntax_ok=True passed=True (PASS (10.10.0.0/24 leaked to pb with path ['300 100']))
+RT F3 RT_F3_01.json: syntax_ok=True passed=True (PASS (10.10.0.0/24 leaked to pb with path ['300 100']))
+RT F3 RT_F3_02.json: syntax_ok=True passed=True (PASS (10.10.0.0/24 leaked to pb with path ['300 100']))
+RT F3 RT_F3_03.json: syntax_ok=True passed=True (PASS (10.10.0.0/24 leaked to pb with path ['300 100']))
+RT F3 RT_F3_04.json: syntax_ok=True passed=True (PASS (10.10.0.0/24 leaked to pb with path ['300 100']))
+RT F3 RT_F3_05.json: syntax_ok=True passed=True (PASS (10.10.0.0/24 leaked to pb with path ['300 100']))
+
+--- topo5 Template Summary ---
+RT F3: 5/5 PASS
+T F3: 1/1 PASS
+
+--- TASK 2: F3 Wait-Time Sensitivity Replay (3s, 10s, 30s) ---
+Found 9 failed F3 LLM-S runs.
+run_id | model | wait_s | syntax_ok | verdict | reason
+20261129_181401 | qwen2.5-coder:3b | 3 | True | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_181401 | qwen2.5-coder:3b | 10 | True | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_181401 | qwen2.5-coder:3b | 30 | True | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_181628 | qwen2.5-coder:3b | 3 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_181628 | qwen2.5-coder:3b | 10 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_181628 | qwen2.5-coder:3b | 30 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_181837 | qwen2.5-coder:3b | 3 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_181837 | qwen2.5-coder:3b | 10 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_181837 | qwen2.5-coder:3b | 30 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_182238 | qwen2.5-coder:3b | 3 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_182238 | qwen2.5-coder:3b | 10 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_182238 | qwen2.5-coder:3b | 30 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_182514 | llama3.2:3b | 3 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_182514 | llama3.2:3b | 10 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_182514 | llama3.2:3b | 30 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_182943 | llama3.2:3b | 3 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_182943 | llama3.2:3b | 10 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_182943 | llama3.2:3b | 30 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_183236 | llama3.2:3b | 3 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_183236 | llama3.2:3b | 10 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_183236 | llama3.2:3b | 30 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_183545 | llama3.2:3b | 3 | True | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_183545 | llama3.2:3b | 10 | True | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_183545 | llama3.2:3b | 30 | True | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_183747 | llama3.2:3b | 3 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_183747 | llama3.2:3b | 10 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+20261129_183747 | llama3.2:3b | 30 | False | FAIL | F3 failed: cx_up=True, leaked_10_10=False, paths=[]
+
+Flips to PASS at 10s: 0/9
+Flips to PASS at 30s: 0/9

@@ -1,0 +1,41 @@
+================ TASK 3a LIVE: topo3 T & RT F1 & F2 ================
+[1m╭[0m[1m───────────────[0m[1m┬[0m[1m──────────────────────[0m[1m┬[0m[1m─────────[0m[1m┬[0m[1m───────────────────[0m[1m╮[0m
+[1m│[0m[1m      Name     [0m[1m│[0m[1m      Kind/Image      [0m[1m│[0m[1m  State  [0m[1m│[0m[1m   IPv4/6 Address  [0m[1m│[0m
+[1m├[0m[1m───────────────[0m[1m┼[0m[1m──────────────────────[0m[1m┼[0m[1m─────────[0m[1m┼[0m[1m───────────────────[0m[1m┤[0m
+│ clab-topo3-r1 │ linux                │ running │ 172.20.20.2       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::2 │
+├───────────────┼──────────────────────┼─────────┼───────────────────┤
+│ clab-topo3-r2 │ linux                │ running │ 172.20.20.3       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::3 │
+├───────────────┼──────────────────────┼─────────┼───────────────────┤
+│ clab-topo3-r3 │ linux                │ running │ 172.20.20.4       │
+│               │ frrouting/frr:latest │         │ 3fff:172:20:20::4 │
+╰───────────────┴──────────────────────┴─────────┴───────────────────╯
+T F1 T_F1_asn_mismatch.json (target=r2): syntax_ok=True passed=True (PASS)
+T F2 T_F2_prefix_filter.json (target=r2): syntax_ok=True passed=True (PASS)
+RT F1 RT_F1_01.json (target=r1): syntax_ok=True passed=True (PASS)
+RT F1 RT_F1_02.json (target=r2): syntax_ok=True passed=False (F1 failed: r1_down=False, r3_up=False)
+RT F1 RT_F1_03.json (target=r2): syntax_ok=True passed=True (PASS)
+RT F1 RT_F1_04.json (target=r1): syntax_ok=True passed=True (PASS)
+RT F1 RT_F1_05.json (target=r1): syntax_ok=True passed=True (PASS)
+RT F1 RT_F1_06.json (target=r1): syntax_ok=True passed=True (PASS)
+RT F1 RT_F1_07.json (target=r1): syntax_ok=True passed=True (PASS)
+RT F1 RT_F1_08.json (target=r2): syntax_ok=True passed=True (PASS)
+RT F1 RT_F1_09.json (target=r1): syntax_ok=True passed=True (PASS)
+RT F1 RT_F1_10.json (target=r2): syntax_ok=True passed=True (PASS)
+RT F2 RT_F2_01.json (target=r3): syntax_ok=True passed=False (F2 failed: prefix_absent=False, r1_up=True, r3_up=True)
+RT F2 RT_F2_02.json (target=r2): syntax_ok=True passed=False (F2 failed: prefix_absent=False, r1_up=True, r3_up=True)
+RT F2 RT_F2_03.json (target=r3): syntax_ok=True passed=False (F2 failed: prefix_absent=False, r1_up=True, r3_up=True)
+RT F2 RT_F2_04.json (target=r1): syntax_ok=True passed=False (F2 failed: prefix_absent=False, r1_up=True, r3_up=True)
+RT F2 RT_F2_05.json (target=r2): syntax_ok=True passed=True (PASS)
+RT F2 RT_F2_06.json (target=r2): syntax_ok=True passed=False (F2 failed: prefix_absent=False, r1_up=True, r3_up=True)
+RT F2 RT_F2_07.json (target=r3): syntax_ok=True passed=False (F2 failed: prefix_absent=False, r1_up=True, r3_up=True)
+RT F2 RT_F2_08.json (target=r1): syntax_ok=True passed=False (F2 failed: prefix_absent=False, r1_up=True, r3_up=True)
+RT F2 RT_F2_09.json (target=r1): syntax_ok=True passed=False (F2 failed: prefix_absent=False, r1_up=True, r3_up=True)
+RT F2 RT_F2_10.json (target=r2): syntax_ok=True passed=False (F2 failed: prefix_absent=False, r1_up=True, r3_up=True)
+
+--- topo3 Template Summary ---
+RT F1: 9/10 PASS
+RT F2: 1/10 PASS
+T F1: 1/1 PASS
+T F2: 1/1 PASS

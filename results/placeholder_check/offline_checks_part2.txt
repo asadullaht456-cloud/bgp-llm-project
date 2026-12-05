@@ -1,0 +1,165 @@
+================ TASK 1b: OLLAMA MODELS (WINDOWS) ================
+NAME                ID              SIZE      MODIFIED    
+llama3.2:3b         a80c4f17acd5    2.0 GB    6 weeks ago    
+qwen2.5-coder:3b    f72c60cabf62    1.9 GB    6 weeks ago    
+
+================ TASK 5: DIVERSITY (17 PILOT & PER-MODEL) ================
+MISSING: results/f3_pilot_log.csv
+17-pilot PASS count from CSVs: 16
+17-pilot unique/total: 10/16 (62.5%)
+  17-pilot [llama3.2:3b]: 8/10 (80.0%)
+  17-pilot [qwen2.5-coder:3b]: 4/6 (66.7%)
+
+All-21 PASS files found: 21
+All-21 unique/total: 14/21 (66.7%)
+  All-21 [llama3.2:3b]: 10/12 (83.3%)
+  All-21 [qwen2.5-coder:3b]: 6/9 (66.7%)
+
+================ TASK 7b: TOPO5 RULE BASELINE & TASK 8b: COLLECT_TOPO5 ================
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.model_selection import train_test_split
+
+DATA_CSV = "../data/dataset_topo5.csv"
+REPORT_PATH = "../results/detector_topo5_report.txt"
+FEATS = [
+    "pb_cx_up", "pb_cz_up", "pb_cx_pfx_rcd", "pb_total_routes", "cx_total_routes",
+    "pb_has_10_10", "pb_has_10_30", "pb_has_10_40", "pb_as_path_len_10_10", "pb_leak_path_300_100"
+]
+
+df = pd.read_csv(DATA_CSV)
+labels = ["F3", "benign"]
+out = [f"Dataset shape: {df.shape}", str(pd.crosstab(df["condition"], df["label"])), ""]
+
+# 1. Rule baseline
+rule_pred = ["F3" if (r["pb_has_10_10"] == 1 and r["pb_leak_path_300_100"] == 1) else "benign" for _, r in df.iterrows()]
+out += ["=== 1. Rule-Based Baseline (topo5 F3 vs benign) ===",
+        classification_report(df["label"], rule_pred, labels=labels, zero_division=0),
+        str(confusion_matrix(df["label"], rule_pred, labels=labels)), ""]
+
+# 2. Random Forest 70/30
+X_tr, X_te, y_tr, y_te = train_test_split(df[FEATS], df["label"], test_size=0.3, random_state=42, stratify=df["label"])
+rf = RandomForestClassifier(n_estimators=100, random_state=42).fit(X_tr, y_tr)
+out += ["=== 2. Random Forest (70/30 Stratified Split) ===",
+        classification_report(y_te, rf.predict(X_te), labels=labels, zero_division=0),
+        str(confusion_matrix(y_te, rf.predict(X_te), labels=labels)), ""]
+
+# 3. Cross-Condition (Train: T+RT+benign -> Test: LLM-S)
+tr = df[df["condition"].isin(["T", "RT", "benign"])]
+te = df[df["condition"] == "LLM-S"]
+if not te.empty:
+    rf_c = RandomForestClassifier(n_estimators=100, random_state=42).fit(tr[FEATS], tr["label"])
+    out += ["=== 3. Cross-Condition RF (Train: T+RT+benign -> Test: LLM-S F3) ===",
+            classification_report(te["label"], rf_c.predict(te[FEATS]), labels=labels, zero_division=0),
+            str(confusion_matrix(te["label"], rf_c.predict(te[FEATS]), labels=labels)), ""]
+
+report = "\n".join(out)
+with open(REPORT_PATH, "w") as f:
+    f.write(report)
+print(report)
+            scenarios.append(("LLM-S", "F3", os.path.basename(p).replace(".json", ""), lj.get("router", "cx"), lj.get("config_change", "")))
+    # 6 Benign scenarios on topo5 (no-change + approved announcements that do NOT leak 10.10.0.0/24)
+    benign_list = [
+        ("B_T5_01_no_change", "cx", ""),
+        ("B_T5_02_no_change", "cx", ""),
+        ("B_T5_03_pb_announce", "pb", "router bgp 200\n address-family ipv4 unicast\n  network 10.21.0.0/24\n exit-address-family\n exit"),
+        ("B_T5_04_cz_announce", "cz", "router bgp 500\n address-family ipv4 unicast\n  network 10.51.0.0/24\n exit-address-family\n exit"),
+        ("B_T5_05_pa_announce", "pa", "router bgp 100\n address-family ipv4 unicast\n  network 10.11.0.0/24\n exit-address-family\n exit"),
+        ("B_T5_06_cy_announce", "cy", "router bgp 400\n address-family ipv4 unicast\n  network 10.41.0.0/24\n exit-address-family\n exit"),
+    ]
+    for sid, rtr, cfg in benign_list:
+        scenarios.append(("benign", "benign", sid, rtr, cfg))
+    return scenarios
+
+def main():
+    os.makedirs(os.path.dirname(DATA_CSV), exist_ok=True)
+
+================ INSPECT FOR PHASE 3B (LIVE LAB REPLAY) ================
+51:def apply_fault_checked(router, config_lines):
+68:def check_bgp_routes(router):
+72:def get_neighbor_state(bgp_summary, neighbor_ip):
+79:def is_established(bgp_summary, neighbor_ip):
+83:def is_session_down(bgp_summary, neighbor_ip):
+87:def reset_router(router):
+97:def wait_for_baseline(router="r2", peers=("192.168.12.1", "192.168.23.3"), timeout=30):
+107:def call_ollama(prompt, model):
+128:def build_initial_prompt(fault_class):
+145:def build_repair_prompt(fault_class, prev_scenario, cli_output, failure_reason):
+161:def validate_fault(fault_class, summary, routes):
+179:def save_record(record):
+206:def run_single_trial(model, fault_class):
+scenarios/benign/B03_announce_r1_a.json
+scenarios/benign/B04_announce_r1_b.json
+scenarios/benign/B05_announce_r2_a.json
+scenarios/benign/B06_announce_r2_b.json
+scenarios/benign/B07_announce_r3_a.json
+scenarios/benign/B08_announce_r3_b.json
+scenarios/benign/B09_no_change.json
+scenarios/benign/B10_no_change.json
+scenarios/benign/B11_no_change.json
+scenarios/benign/B12_no_change.json
+scenarios/benign/B1_approved_announcement.json
+scenarios/benign/B2_no_change.json
+scenarios/benign/benign_template_001.json
+scenarios/llm/failed_scenario.json
+scenarios/llm/latest_scenario.json
+scenarios/llm/validated_attempt_1.json
+scenarios/llm/validated_attempt_2.json
+scenarios/schema.json
+scenarios/templates/F1_template.json
+scenarios/templates/F1_template.json
+scenarios/templates/F2_template.json
+scenarios/templates/F2_template.json
+scenarios/templates/F3_template.json
+scenarios/templates/F3_template.json
+scenarios/templates/T_F1_asn_mismatch.json
+scenarios/templates/T_F1_asn_mismatch.json
+scenarios/templates/T_F2_prefix_filter.json
+scenarios/templates/T_F2_prefix_filter.json
+scenarios/templates/T_F3_export_leak.json
+scenarios/templates/T_F3_export_leak.json
+scenarios/templates/benign_template.json
+scenarios/templates/benign_template.json
+scenarios/templates/rt/RT_F1_01.json
+scenarios/templates/rt/RT_F1_02.json
+scenarios/templates/rt/RT_F1_03.json
+scenarios/templates/rt/RT_F1_04.json
+scenarios/templates/rt/RT_F1_05.json
+scenarios/templates/rt/RT_F1_06.json
+scenarios/templates/rt/RT_F1_07.json
+scenarios/templates/rt/RT_F1_08.json
+scenarios/templates/rt/RT_F1_09.json
+scenarios/templates/rt/RT_F1_10.json
+scenarios/templates/rt/RT_F2_01.json
+scenarios/templates/rt/RT_F2_02.json
+scenarios/templates/rt/RT_F2_03.json
+scenarios/templates/rt/RT_F2_04.json
+scenarios/templates/rt/RT_F2_05.json
+scenarios/templates/rt/RT_F2_06.json
+scenarios/templates/rt/RT_F2_07.json
+scenarios/templates/rt/RT_F2_08.json
+scenarios/templates/rt/RT_F2_09.json
+scenarios/templates/rt/RT_F2_10.json
+scenarios/templates/rt_f3/RT_F3_01.json
+scenarios/templates/rt_f3/RT_F3_02.json
+scenarios/templates/rt_f3/RT_F3_03.json
+scenarios/templates/rt_f3/RT_F3_04.json
+scenarios/templates/rt_f3/RT_F3_05.json
+-rwxrwxrwx 1 clab clab  254 Nov 28 21:39 results/experiment_log.csv
+-rwxrwxrwx 1 clab clab 1514 Nov 29 18:40 results/pilot_f3_log.csv
+-rwxrwxrwx 1 clab clab  900 Nov 29 22:14 results/pilot_llm_u_log.csv
+-rwxrwxrwx 1 clab clab 4030 Nov 29 13:46 results/pilot_log.csv
+-rwxrwxrwx 1 clab clab  943 Nov 29 12:02 results/pilot_log_v1_no_baseline.csv
+-rwxrwxrwx 1 clab clab 1257 Nov 29 12:42 results/pilot_log_v2_orphan_f2.csv
+
+lab/:
+total 8
+drwxrwxrwx 1 clab clab 4096 Dec  4 20:29 .
+drwxrwxrwx 1 clab clab 4096 Nov 30 23:15 ..
+drwxrwxrwx 1 clab clab 4096 Dec  4 20:29 clab-topo3
+drwxrwxrwx 1 clab clab 4096 Nov 30 22:03 clab-topo5
+drwxrwxrwx 1 clab clab 4096 Nov 27 21:57 configs
+drwxrwxrwx 1 clab clab 4096 Nov 29 18:10 configs_topo5
+-rwxrwxrwx 1 clab clab  602 Nov 27 22:03 topo3.clab.yml
+-rwxrwxrwx 1 clab clab 1062 Nov 29 18:10 topo5.clab.yml
