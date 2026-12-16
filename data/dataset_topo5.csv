@@ -12,3 +12,7 @@ B_T5_03_pb_announce,benign,benign,1,1,1,4,6,0,1,0,-1,0
 B_T5_04_cz_announce,benign,benign,1,1,1,4,6,0,1,0,-1,0
 B_T5_05_pa_announce,benign,benign,1,1,1,3,6,0,1,0,-1,0
 B_T5_06_cy_announce,benign,benign,1,1,1,3,6,0,1,0,-1,0
+B_T5_07_pa_withdraw,benign,benign,1,1,1,3,4,0,1,0,-1,0
+B_T5_08_cz_withdraw,benign,benign,1,1,1,2,4,0,1,0,-1,0
+B_T5_09_cx_maint_med,benign,benign,1,1,1,3,5,0,1,0,-1,0
+B_T5_10_pb_maint_lp,benign,benign,1,1,1,3,5,0,1,0,-1,0

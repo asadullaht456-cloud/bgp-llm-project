@@ -111,6 +111,10 @@ def load_scenarios():
         ("B_T5_04_cz_announce", "cz", "router bgp 500\n address-family ipv4 unicast\n  network 10.51.0.0/24\n exit-address-family\n exit"),
         ("B_T5_05_pa_announce", "pa", "router bgp 100\n address-family ipv4 unicast\n  network 10.11.0.0/24\n exit-address-family\n exit"),
         ("B_T5_06_cy_announce", "cy", "router bgp 400\n address-family ipv4 unicast\n  network 10.41.0.0/24\n exit-address-family\n exit"),
+        ("B_T5_07_pa_withdraw", "pa", "router bgp 100\n address-family ipv4 unicast\n  no network 10.10.0.0/24\n exit-address-family\n exit"),
+        ("B_T5_08_cz_withdraw", "cz", "router bgp 500\n address-family ipv4 unicast\n  no network 10.50.0.0/24\n exit-address-family\n exit"),
+        ("B_T5_09_cx_maint_med", "cx", "route-map CX_BENIGN_MED permit 10\n set metric 20\n exit\nrouter bgp 300\n address-family ipv4 unicast\n  neighbor 192.168.23.1 route-map CX_BENIGN_MED out\n exit-address-family\n exit"),
+        ("B_T5_10_pb_maint_lp", "pb", "route-map PB_BENIGN_LP permit 10\n set local-preference 120\n exit\nrouter bgp 200\n address-family ipv4 unicast\n  neighbor 192.168.23.2 route-map PB_BENIGN_LP in\n exit-address-family\n exit"),
     ]
     for sid, rtr, cfg in benign_list:
         scenarios.append(("benign", "benign", sid, rtr, cfg))

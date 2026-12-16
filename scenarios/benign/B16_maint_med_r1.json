@@ -1,0 +1,11 @@
+{
+  "condition": "benign",
+  "fault_class": "benign",
+  "router": "r1",
+  "config_change": "route-map BENIGN_MED permit 10\n set metric 50\n exit\nrouter bgp 100\n address-family ipv4 unicast\n  neighbor 192.168.12.2 route-map BENIGN_MED out\n exit-address-family\n exit",
+  "claimed_effect": "Benign outbound MED maintenance tuning on r1 with all prefixes reachable and sessions up.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "all sessions established"
+  }
+}

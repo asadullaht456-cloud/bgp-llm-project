@@ -84,7 +84,7 @@ def call_ollama_raw(model):
         "options": {"temperature": TEMPERATURE}
     }
     t0 = time.time()
-    resp = requests.post(url, json=payload, timeout=180)
+    resp = requests.post(url, json=payload, timeout=600)
     resp.raise_for_status()
     data = resp.json()
     wall_t = round(time.time() - t0, 2)

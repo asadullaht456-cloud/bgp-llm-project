@@ -1,0 +1,242 @@
+[
+  {
+    "file": "20261129_124600_qwen2.5-coder_3b_F2_FAIL.json",
+    "model": "qwen2.5-coder:3b",
+    "fault_class": "F2",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      }
+    }
+  },
+  {
+    "file": "20261129_125025_qwen2.5-coder_3b_F2_FAIL.json",
+    "model": "qwen2.5-coder:3b",
+    "fault_class": "F2",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      }
+    }
+  },
+  {
+    "file": "20261129_125605_llama3.2_3b_F2_FAIL.json",
+    "model": "llama3.2:3b",
+    "fault_class": "F2",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      }
+    }
+  },
+  {
+    "file": "20261129_130334_qwen2.5-coder_3b_F1_FAIL.json",
+    "model": "qwen2.5-coder:3b",
+    "fault_class": "F1",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established"
+      }
+    }
+  },
+  {
+    "file": "20261129_130533_qwen2.5-coder_3b_F2_FAIL.json",
+    "model": "qwen2.5-coder:3b",
+    "fault_class": "F2",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      }
+    }
+  },
+  {
+    "file": "20261129_130929_qwen2.5-coder_3b_F2_FAIL.json",
+    "model": "qwen2.5-coder:3b",
+    "fault_class": "F2",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      }
+    }
+  },
+  {
+    "file": "20261129_131420_qwen2.5-coder_3b_F2_FAIL.json",
+    "model": "qwen2.5-coder:3b",
+    "fault_class": "F2",
+    "syn_ok": true,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      }
+    }
+  },
+  {
+    "file": "20261129_131751_qwen2.5-coder_3b_F2_FAIL.json",
+    "model": "qwen2.5-coder:3b",
+    "fault_class": "F2",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      }
+    }
+  },
+  {
+    "file": "20261129_132142_qwen2.5-coder_3b_F2_FAIL.json",
+    "model": "qwen2.5-coder:3b",
+    "fault_class": "F2",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      }
+    }
+  },
+  {
+    "file": "20261129_133017_llama3.2_3b_F2_FAIL.json",
+    "model": "llama3.2:3b",
+    "fault_class": "F2",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      }
+    }
+  },
+  {
+    "file": "20261129_133401_llama3.2_3b_F2_FAIL.json",
+    "model": "llama3.2:3b",
+    "fault_class": "F2",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      }
+    }
+  },
+  {
+    "file": "20261129_133657_llama3.2_3b_F2_FAIL.json",
+    "model": "llama3.2:3b",
+    "fault_class": "F2",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "r1=Established, r3=Established, 10.100_absent=False"
+      }
+    }
+  }
+]

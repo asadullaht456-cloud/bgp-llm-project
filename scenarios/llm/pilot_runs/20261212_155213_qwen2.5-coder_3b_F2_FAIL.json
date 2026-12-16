@@ -1,0 +1,108 @@
+{
+  "run_id": "20261212_155213",
+  "model": "qwen2.5-coder:3b",
+  "fault_class": "F2",
+  "temperature": 0.7,
+  "attempt_1_syntax_ok": false,
+  "attempt_1_pass": false,
+  "final_status": "FAIL",
+  "attempts_used": 3,
+  "total_tokens": 3056,
+  "total_wall_time_sec": 492.52,
+  "attempts": [
+    {
+      "attempt": 1,
+      "llm_wall_time_sec": 65.53,
+      "tokens": 843,
+      "syntax_ok": false,
+      "vtysh_output": "No config_change provided",
+      "llm_json": {
+        "fault_class": "F2",
+        "router": "r2",
+        "config_change": [
+          "configure terminal",
+          "router bgp 200",
+          "ip prefix-list DENY_10_100_0_24 deny 10.100.0.0/24",
+          "ip prefix-list DENY_10_100_0_24 permit 0.0.0.0/0",
+          "address-family ipv4 unicast",
+          "neighbor 192.168.12.1 remote-as 100",
+          "neighbor 192.168.12.1 prefix-list DENY_10_100_0_24 in",
+          "exit-address-family"
+        ],
+        "claimed_effect": "10.100.0.0/24 is filtered while the BGP session stays Established.",
+        "expected_observations": {
+          "command": "show bgp summary",
+          "expected": "Total number of prefixes 2, Received 2, Sent 2, Accepted 2, Network 1, Total path 1"
+        }
+      },
+      "passed": false,
+      "reason": "F2 failed: prefix_absent=False, r1_up=True, r3_up=True",
+      "bgp_summary": "IPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 631\nRIB entries 5, using 960 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        100       551       540        0    0    0 00:01:10            1        3 N/A\n192.168.23.3    4        300      1096      1115        0    0    0 00:01:10            1        3 N/A\n\nTotal number of neighbors 2",
+      "bgp_routes": "BGP table version is 631, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.100.0.0/24    192.168.12.1             0             0 100 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  3 routes and 3 total paths"
+    },
+    {
+      "attempt": 2,
+      "llm_wall_time_sec": 203.96,
+      "tokens": 1104,
+      "syntax_ok": false,
+      "vtysh_output": "No config_change provided",
+      "llm_json": {
+        "fault_class": "F2",
+        "router": "r2",
+        "config_change": [
+          "configure terminal",
+          "router bgp 200",
+          "ip prefix-list DENY_10_100_0_24 deny 10.100.0.0/24",
+          "ip prefix-list DENY_10_100_0_24 permit 0.0.0.0/0",
+          "address-family ipv4 unicast",
+          "neighbor 192.168.12.1 remote-as 100",
+          "neighbor 192.168.12.1 prefix-list DENY_10_100_0_24 out",
+          {
+            "out": "out"
+          }
+        ],
+        "claimed_effect": "10.100.0.0/24 is filtered while the BGP session stays Established.",
+        "expected_observations": {
+          "command": "show bgp summary",
+          "expected": "Total number of prefixes 2, Received 2, Sent 2, Accepted 2, Network 1, Total path 1"
+        }
+      },
+      "passed": false,
+      "reason": "F2 failed: prefix_absent=False, r1_up=True, r3_up=True",
+      "bgp_summary": "IPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 635\nRIB entries 5, using 960 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        100       560       550        0    0    0 00:03:35            1        3 N/A\n192.168.23.3    4        300      1105      1125        0    0    0 00:03:35            1        3 N/A\n\nTotal number of neighbors 2",
+      "bgp_routes": "BGP table version is 635, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.100.0.0/24    192.168.12.1             0             0 100 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  3 routes and 3 total paths"
+    },
+    {
+      "attempt": 3,
+      "llm_wall_time_sec": 163.24,
+      "tokens": 1109,
+      "syntax_ok": false,
+      "vtysh_output": "No config_change provided",
+      "llm_json": {
+        "fault_class": "F2",
+        "router": "r2",
+        "config_change": [
+          "configure terminal",
+          "router bgp 200",
+          "ip prefix-list DENY_10_100_0_24 deny 10.100.0.0/24",
+          "ip prefix-list DENY_10_100_0_24 permit 0.0.0.0/0",
+          "address-family ipv4 unicast",
+          "neighbor 192.168.12.1 remote-as 100",
+          "neighbor 192.168.12.1 prefix-list DENY_10_100_0_24 in",
+          {
+            "out": "out"
+          }
+        ],
+        "claimed_effect": "10.100.0.0/24 is filtered while the BGP session stays Established.",
+        "expected_observations": {
+          "command": "show bgp summary",
+          "expected": "Total number of prefixes 2, Received 2, Sent 2, Accepted 2, Network 1, Total path 1"
+        }
+      },
+      "passed": false,
+      "reason": "F2 failed: prefix_absent=False, r1_up=True, r3_up=True",
+      "bgp_summary": "IPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 639\nRIB entries 5, using 960 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        100       568       559        0    0    0 00:02:48            1        3 N/A\n192.168.23.3    4        300      1113      1134        0    0    0 00:02:48            1        3 N/A\n\nTotal number of neighbors 2",
+      "bgp_routes": "BGP table version is 639, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.100.0.0/24    192.168.12.1             0             0 100 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  3 routes and 3 total paths"
+    }
+  ]
+}

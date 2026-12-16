@@ -5,7 +5,7 @@ from generate import generate_scenario
 
 def check_bgp_status(router):
     # (Keep your existing check_bgp_status code here)
-    cmd = f"docker exec -it clab-topo3-{router} vtysh -c 'show bgp summary'"
+    cmd = f"docker exec clab-topo3-{router} vtysh -c 'show bgp summary'"
     result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
     return result.stdout.strip()
 

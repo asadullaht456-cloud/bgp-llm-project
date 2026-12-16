@@ -111,10 +111,10 @@ def call_ollama(prompt, model):
         "prompt": prompt,
         "stream": False,
         "format": "json",
-        "options": {"temperature": TEMPERATURE}
+        "options": {"temperature": TEMPERATURE, "num_predict": 512}
     }
     t0 = time.time()
-    resp = requests.post(url, json=payload, timeout=180)
+    resp = requests.post(url, json=payload, timeout=600)
     resp.raise_for_status()
     data = resp.json()
     wall_time = round(time.time() - t0, 2)

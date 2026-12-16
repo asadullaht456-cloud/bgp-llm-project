@@ -1,0 +1,102 @@
+[
+  {
+    "file": "20261129_182514_llama3.2_3b_F3_FAIL.json",
+    "model": "llama3.2:3b",
+    "fault_class": "F3",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      }
+    }
+  },
+  {
+    "file": "20261129_182943_llama3.2_3b_F3_FAIL.json",
+    "model": "llama3.2:3b",
+    "fault_class": "F3",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      }
+    }
+  },
+  {
+    "file": "20261129_183236_llama3.2_3b_F3_FAIL.json",
+    "model": "llama3.2:3b",
+    "fault_class": "F3",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      }
+    }
+  },
+  {
+    "file": "20261129_183545_llama3.2_3b_F3_FAIL.json",
+    "model": "llama3.2:3b",
+    "fault_class": "F3",
+    "syn_ok": true,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      }
+    }
+  },
+  {
+    "file": "20261129_183747_llama3.2_3b_F3_FAIL.json",
+    "model": "llama3.2:3b",
+    "fault_class": "F3",
+    "syn_ok": false,
+    "verdicts": {
+      "3s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      },
+      "10s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      },
+      "30s": {
+        "passed": false,
+        "detail": "cx_up=True, cz_up=True, leaked=False, paths=[]"
+      }
+    }
+  }
+]

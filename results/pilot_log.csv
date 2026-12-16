@@ -27,3 +27,9 @@ run_id,model,fault_class,temperature,attempt_1_syntax_ok,attempt_1_pass,final_st
 20261129_133401,llama3.2:3b,F2,0.7,True,False,FAIL,3,2619,176.19,../scenarios/llm/pilot_runs/20261129_133401_llama3.2_3b_F2_FAIL.json
 20261129_133657,llama3.2:3b,F2,0.7,False,False,FAIL,3,3037,431.18,../scenarios/llm/pilot_runs/20261129_133657_llama3.2_3b_F2_FAIL.json
 20261129_134409,llama3.2:3b,F2,0.7,False,False,PASS,2,1937,146.14,../scenarios/llm/pilot_runs/20261129_134409_llama3.2_3b_F2_PASS.json
+20261212_153817,qwen2.5-coder:3b,F2,0.7,False,False,FAIL,3,3877,507.78,../scenarios/llm/pilot_runs/20261212_153817_qwen2.5-coder_3b_F2_FAIL.json
+20261212_154645,qwen2.5-coder:3b,F2,0.7,False,False,PASS,2,2588,328.61,../scenarios/llm/pilot_runs/20261212_154645_qwen2.5-coder_3b_F2_PASS.json
+20261212_155213,qwen2.5-coder:3b,F2,0.7,False,False,FAIL,3,3056,492.52,../scenarios/llm/pilot_runs/20261212_155213_qwen2.5-coder_3b_F2_FAIL.json
+20261212_162156,llama3.2:3b,F2,0.7,False,True,PASS,1,703,189.02,../scenarios/llm/pilot_runs/20261212_162156_llama3.2_3b_F2_PASS.json
+20261212_162506,llama3.2:3b,F2,0.7,False,True,PASS,1,757,147.34,../scenarios/llm/pilot_runs/20261212_162506_llama3.2_3b_F2_PASS.json
+20261212_162733,llama3.2:3b,F2,0.7,False,False,FAIL,3,2854,346.12,../scenarios/llm/pilot_runs/20261212_162733_llama3.2_3b_F2_FAIL.json

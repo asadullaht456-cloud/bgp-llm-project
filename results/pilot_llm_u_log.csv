@@ -5,3 +5,17 @@ run_id,model,condition,schema_compliant,syntax_ok,semantic_pass,tokens,wall_time
 20261129_220557,qwen2.5-coder:3b,LLM-U,False,True,False,814,154.19,../scenarios/llm/llm_u_runs/20261129_220557_qwen2.5-coder_3b_LLMU.json
 20261129_220855,qwen2.5-coder:3b,LLM-U,False,True,False,730,128.64,../scenarios/llm/llm_u_runs/20261129_220855_qwen2.5-coder_3b_LLMU.json
 20261129_221125,qwen2.5-coder:3b,LLM-U,False,True,False,938,156.08,../scenarios/llm/llm_u_runs/20261129_221125_qwen2.5-coder_3b_LLMU.json
+20261212_133829,llama3.2:3b,LLM-U,False,False,False,541,122.24,../scenarios/llm/llm_u_runs/20261212_133829_llama3.2_3b_LLMU.json
+20261212_134653,llama3.2:3b,LLM-U,False,False,False,672,207.31,../scenarios/llm/llm_u_runs/20261212_134653_llama3.2_3b_LLMU.json
+20261212_135032,llama3.2:3b,LLM-U,False,False,False,590,169.26,../scenarios/llm/llm_u_runs/20261212_135032_llama3.2_3b_LLMU.json
+20261212_135344,llama3.2:3b,LLM-U,False,False,False,779,180.33,../scenarios/llm/llm_u_runs/20261212_135344_llama3.2_3b_LLMU.json
+20261212_135702,llama3.2:3b,LLM-U,False,False,False,583,120.77,../scenarios/llm/llm_u_runs/20261212_135702_llama3.2_3b_LLMU.json
+20261212_135912,llama3.2:3b,LLM-U,False,False,False,525,99.69,../scenarios/llm/llm_u_runs/20261212_135912_llama3.2_3b_LLMU.json
+20261212_140103,llama3.2:3b,LLM-U,False,False,False,1096,265.17,../scenarios/llm/llm_u_runs/20261212_140103_llama3.2_3b_LLMU.json
+20261212_140540,qwen2.5-coder:3b,LLM-U,False,True,False,591,129.44,../scenarios/llm/llm_u_runs/20261212_140540_qwen2.5-coder_3b_LLMU.json
+20261212_140801,qwen2.5-coder:3b,LLM-U,False,True,False,967,223.27,../scenarios/llm/llm_u_runs/20261212_140801_qwen2.5-coder_3b_LLMU.json
+20261212_141158,qwen2.5-coder:3b,LLM-U,False,False,False,808,173.79,../scenarios/llm/llm_u_runs/20261212_141158_qwen2.5-coder_3b_LLMU.json
+20261212_141504,qwen2.5-coder:3b,LLM-U,False,True,False,584,123.07,../scenarios/llm/llm_u_runs/20261212_141504_qwen2.5-coder_3b_LLMU.json
+20261212_141718,qwen2.5-coder:3b,LLM-U,False,True,False,758,150.88,../scenarios/llm/llm_u_runs/20261212_141718_qwen2.5-coder_3b_LLMU.json
+20261212_142002,qwen2.5-coder:3b,LLM-U,False,False,False,807,152.49,../scenarios/llm/llm_u_runs/20261212_142002_qwen2.5-coder_3b_LLMU.json
+20261212_142248,qwen2.5-coder:3b,LLM-U,False,True,False,746,137.5,../scenarios/llm/llm_u_runs/20261212_142248_qwen2.5-coder_3b_LLMU.json

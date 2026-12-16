@@ -1,0 +1,11 @@
+{
+  "condition": "benign",
+  "fault_class": "benign",
+  "router": "r3",
+  "config_change": "router bgp 300\n address-family ipv4 unicast\n  no network 10.30.0.0/24\n exit-address-family\n exit",
+  "claimed_effect": "Planned withdrawal of 10.30.0.0/24 on r3 with all sessions remaining Established.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "all sessions established"
+  }
+}

@@ -1,0 +1,177 @@
+[
+  {
+    "file": "RT_F1_01.json",
+    "fault_class": "F1",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r1, target=192.168.12.2(Idle), others_up=True"
+  },
+  {
+    "file": "RT_F1_02.json",
+    "fault_class": "F1",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r2, target=192.168.23.3(Idle), others_up=True"
+  },
+  {
+    "file": "RT_F1_03.json",
+    "fault_class": "F1",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r2, target=192.168.12.1(Idle), others_up=True"
+  },
+  {
+    "file": "RT_F1_04.json",
+    "fault_class": "F1",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r1, target=192.168.12.2(Idle), others_up=True"
+  },
+  {
+    "file": "RT_F1_05.json",
+    "fault_class": "F1",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r1, target=192.168.12.2(Idle), others_up=True"
+  },
+  {
+    "file": "RT_F1_06.json",
+    "fault_class": "F1",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r1, target=192.168.12.2(Idle), others_up=True"
+  },
+  {
+    "file": "RT_F1_07.json",
+    "fault_class": "F1",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r1, target=192.168.12.2(Idle), others_up=True"
+  },
+  {
+    "file": "RT_F1_08.json",
+    "fault_class": "F1",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r2, target=192.168.12.1(Idle), others_up=True"
+  },
+  {
+    "file": "RT_F1_09.json",
+    "fault_class": "F1",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r1, target=192.168.12.2(Idle), others_up=True"
+  },
+  {
+    "file": "RT_F1_10.json",
+    "fault_class": "F1",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r2, target=192.168.12.1(Idle), others_up=True"
+  },
+  {
+    "file": "RT_F2_01.json",
+    "fault_class": "F2",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r3, prefix=10.200.0.0/24, absent=True, all_peers_up=True"
+  },
+  {
+    "file": "RT_F2_02.json",
+    "fault_class": "F2",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r2, prefix=10.30.0.0/24, absent=True, all_peers_up=True"
+  },
+  {
+    "file": "RT_F2_03.json",
+    "fault_class": "F2",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r3, prefix=10.200.0.0/24, absent=True, all_peers_up=True"
+  },
+  {
+    "file": "RT_F2_04.json",
+    "fault_class": "F2",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r1, prefix=10.200.0.0/24, absent=True, all_peers_up=True"
+  },
+  {
+    "file": "RT_F2_05.json",
+    "fault_class": "F2",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r2, prefix=10.100.0.0/24, absent=True, all_peers_up=True"
+  },
+  {
+    "file": "RT_F2_06.json",
+    "fault_class": "F2",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r2, prefix=10.30.0.0/24, absent=True, all_peers_up=True"
+  },
+  {
+    "file": "RT_F2_07.json",
+    "fault_class": "F2",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r3, prefix=10.200.0.0/24, absent=True, all_peers_up=True"
+  },
+  {
+    "file": "RT_F2_08.json",
+    "fault_class": "F2",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r1, prefix=10.200.0.0/24, absent=True, all_peers_up=True"
+  },
+  {
+    "file": "RT_F2_09.json",
+    "fault_class": "F2",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r1, prefix=10.200.0.0/24, absent=True, all_peers_up=True"
+  },
+  {
+    "file": "RT_F2_10.json",
+    "fault_class": "F2",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=r2, prefix=10.30.0.0/24, absent=True, all_peers_up=True"
+  },
+  {
+    "file": "RT_F3_01.json",
+    "fault_class": "F3",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=cx, cx_up=True, paths=['300 100']"
+  },
+  {
+    "file": "RT_F3_02.json",
+    "fault_class": "F3",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=cx, cx_up=True, paths=['300 100']"
+  },
+  {
+    "file": "RT_F3_03.json",
+    "fault_class": "F3",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=cx, cx_up=True, paths=['300 100']"
+  },
+  {
+    "file": "RT_F3_04.json",
+    "fault_class": "F3",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=cx, cx_up=True, paths=['300 100']"
+  },
+  {
+    "file": "RT_F3_05.json",
+    "fault_class": "F3",
+    "syn_ok": true,
+    "passed": true,
+    "detail": "router=cx, cx_up=True, paths=['300 100']"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "condition": "benign",
+  "fault_class": "benign",
+  "router": "r2",
+  "config_change": "route-map BENIGN_LP permit 10\n set local-preference 150\n exit\nrouter bgp 200\n address-family ipv4 unicast\n  neighbor 192.168.12.1 route-map BENIGN_LP in\n exit-address-family\n exit",
+  "claimed_effect": "Benign inbound local-preference tuning on r2 with all prefixes reachable and sessions up.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "all sessions established"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "condition": "benign",
+  "fault_class": "benign",
+  "router": "r2",
+  "config_change": "ip prefix-list BENIGN_ALLOW seq 5 permit 0.0.0.0/0 le 32\nrouter bgp 200\n address-family ipv4 unicast\n  neighbor 192.168.23.3 prefix-list BENIGN_ALLOW in\n exit-address-family\n exit",
+  "claimed_effect": "Benign permissive prefix-list maintenance update on r2 without dropping any routes or sessions.",
+  "expected_observations": {
+    "command": "show bgp summary",
+    "expected": "all sessions established"
+  }
+}

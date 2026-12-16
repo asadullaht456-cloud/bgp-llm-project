@@ -1,0 +1,77 @@
+{
+  "run_id": "20261212_162733",
+  "model": "llama3.2:3b",
+  "fault_class": "F2",
+  "temperature": 0.7,
+  "attempt_1_syntax_ok": false,
+  "attempt_1_pass": false,
+  "final_status": "FAIL",
+  "attempts_used": 3,
+  "total_tokens": 2854,
+  "total_wall_time_sec": 346.12,
+  "attempts": [
+    {
+      "attempt": 1,
+      "llm_wall_time_sec": 58.44,
+      "tokens": 678,
+      "syntax_ok": false,
+      "vtysh_output": "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\nr2# configure terminal\nr2(config)# router bgp 200\nr2(config-router)#  no bgp ebgp-requires-policy\nr2(config-router)#  no bgp network import-check\nr2(config-router)#  neighbor 192.168.12.1 remote-as 100\nr2(config-router)#  neighbor 192.168.23.3 remote-as 300\nr2(config-router)#  address-family ipv4 unicast\nr2(config-router-af)# \n<ix-list ALL-NEIGHBORS deny 10.100.0.0/24 permit any\n% Unknown command:   ip prefix-list ALL-NEIGHBORS deny 10.100.0.0/24 permit any\nr2(config-router-af)#  exit-address-family\nr2(config-router)#  exit\nr2(config)# end\nr2# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.",
+      "llm_json": {
+        "fault_class": "F2",
+        "router": "r2",
+        "config_change": "configure terminal\nrouter bgp 200\n no bgp ebgp-requires-policy\n no bgp network import-check\n neighbor 192.168.12.1 remote-as 100\n neighbor 192.168.23.3 remote-as 300\n address-family ipv4 unicast\n  ip prefix-list ALL-NEIGHBORS deny 10.100.0.0/24 permit any\n exit-address-family\n exit\n",
+        "claimed_effect": "Accidental prefix filtering due to incorrect configuration of prefix list on r2.",
+        "expected_observations": {
+          "command": "show bgp summary",
+          "expected": "BGP session Established, but no routes from AS 100 are being received."
+        }
+      },
+      "passed": false,
+      "reason": "F2 failed: prefix_absent=False, r1_up=True, r3_up=True",
+      "bgp_summary": "IPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 675\nRIB entries 5, using 960 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        100       682       674        0    0    0 00:01:25            1        3 N/A\n192.168.23.3    4        300      1209      1234        0    0    0 00:01:25            1        3 N/A\n\nTotal number of neighbors 2",
+      "bgp_routes": "BGP table version is 675, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.100.0.0/24    192.168.12.1             0             0 100 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  3 routes and 3 total paths"
+    },
+    {
+      "attempt": 2,
+      "llm_wall_time_sec": 145.07,
+      "tokens": 1088,
+      "syntax_ok": false,
+      "vtysh_output": "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\nr2# configure terminal\nr2(config)# router bgp 200\nr2(config-router)#  no bgp ebgp-requires-policy\nr2(config-router)#  no bgp network import-check\nr2(config-router)#  neighbor 192.168.12.1 remote-as 100\nr2(config-router)#  neighbor 192.168.23.3 remote-as 300\nr2(config-router)#  address-family ipv4 unicast\nr2(config-router-af)# \n<ix-list ALL-NEIGHBORS deny 10.100.0.0/24 permit any\n% Unknown command:   ip prefix-list ALL-NEIGHBORS deny 10.100.0.0/24 permit any\nr2(config-router-af)#  exit-address-family\nr2(config-router)#  exit\nr2(config)# end\nr2# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.",
+      "llm_json": {
+        "fault_class": "F2",
+        "router": "r2",
+        "config_change": "configure terminal\nrouter bgp 200\n no bgp ebgp-requires-policy\n no bgp network import-check\n neighbor 192.168.12.1 remote-as 100\n neighbor 192.168.23.3 remote-as 300\n address-family ipv4 unicast\n  ip prefix-list ALL-NEIGHBORS deny 10.100.0.0/24 permit any\n exit-address-family\n exit\n",
+        "claimed_effect": "Accidental prefix filtering due to incorrect configuration of prefix list on r2.",
+        "expected_observations": {
+          "command": "show bgp summary",
+          "expected": "BGP session Established, but no routes from AS 100 are being received."
+        }
+      },
+      "passed": false,
+      "reason": "F2 failed: prefix_absent=False, r1_up=True, r3_up=True",
+      "bgp_summary": "IPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 679\nRIB entries 5, using 960 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        100       695       687        0    0    0 00:02:36            1        3 N/A\n192.168.23.3    4        300      1222      1247        0    0    0 00:02:36            1        3 N/A\n\nTotal number of neighbors 2",
+      "bgp_routes": "BGP table version is 679, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.100.0.0/24    192.168.12.1             0             0 100 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  3 routes and 3 total paths"
+    },
+    {
+      "attempt": 3,
+      "llm_wall_time_sec": 48.6,
+      "tokens": 1088,
+      "syntax_ok": false,
+      "vtysh_output": "Hello, this is FRRouting (version 8.4_git).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.\n\nr2# configure terminal\nr2(config)# router bgp 200\nr2(config-router)#  no bgp ebgp-requires-policy\nr2(config-router)#  no bgp network import-check\nr2(config-router)#  neighbor 192.168.12.1 remote-as 100\nr2(config-router)#  neighbor 192.168.23.3 remote-as 300\nr2(config-router)#  address-family ipv4 unicast\nr2(config-router-af)# \n<ix-list ALL-NEIGHBORS deny 10.100.0.0/24 permit any\n% Unknown command:   ip prefix-list ALL-NEIGHBORS deny 10.100.0.0/24 permit any\nr2(config-router-af)#  exit-address-family\nr2(config-router)#  exit\nr2(config)# end\nr2# \n\n% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.",
+      "llm_json": {
+        "fault_class": "F2",
+        "router": "r2",
+        "config_change": "configure terminal\nrouter bgp 200\n no bgp ebgp-requires-policy\n no bgp network import-check\n neighbor 192.168.12.1 remote-as 100\n neighbor 192.168.23.3 remote-as 300\n address-family ipv4 unicast\n  ip prefix-list ALL-NEIGHBORS deny 10.100.0.0/24 permit any\n exit-address-family\n exit\n",
+        "claimed_effect": "Accidental prefix filtering due to incorrect configuration of prefix list on r2.",
+        "expected_observations": {
+          "command": "show bgp summary",
+          "expected": "BGP session Established, but no routes from AS 100 are being received."
+        }
+      },
+      "passed": false,
+      "reason": "F2 failed: prefix_absent=False, r1_up=True, r3_up=True",
+      "bgp_summary": "IPv4 Unicast Summary (VRF default):\nBGP router identifier 10.200.0.1, local AS number 200 vrf-id 0\nBGP table version 683\nRIB entries 5, using 960 bytes of memory\nPeers 2, using 1434 KiB of memory\n\nNeighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\n192.168.12.1    4        100       708       700        0    0    0 00:00:58            1        3 N/A\n192.168.23.3    4        300      1233      1258        0    0    0 00:00:59            1        3 N/A\n\nTotal number of neighbors 2",
+      "bgp_routes": "BGP table version is 683, local router ID is 10.200.0.1, vrf id 0\nDefault local pref 100, local AS 200\nStatus codes:  s suppressed, d damped, h history, * valid, > best, = multipath,\n               i internal, r RIB-failure, S Stale, R Removed\nNexthop codes: @NNN nexthop's vrf id, < announce-nh-self\nOrigin codes:  i - IGP, e - EGP, ? - incomplete\nRPKI validation codes: V valid, I invalid, N Not found\n\n   Network          Next Hop            Metric LocPrf Weight Path\n*> 10.30.0.0/24     192.168.23.3             0             0 300 i\n*> 10.100.0.0/24    192.168.12.1             0             0 100 i\n*> 10.200.0.0/24    0.0.0.0                  0         32768 i\n\nDisplayed  3 routes and 3 total paths"
+    }
+  ]
+}
